@@ -1,21 +1,104 @@
 ---
-// Hero — 1:1
+// Hero - Beranda
 import Button from './Button.astro';
+
+const tautanDaftar = 'https://forms.fillout.com/t/9w7zjLbFLAus';
+const tautanProgram = '#program';
+
+// Chip
+const chips = [
+  { angka: '955', label: 'Pendaftar KESC 2025 & 2026', delay: '0s' },
+  { angka: 'Terkurasi', label: 'Puspresnas', delay: '-0.75s' },
+  { angka: 'Tidak Ada Biaya', label: 'Klaim Hadiah', delay: '-1.5s' },
+  { angka: 'Soal Kualitas', label: 'OSN', delay: '-2.25s' },
+];
+
+// Partikel
+const partikel = [
+  { x: 8.3, y: 7.7, ukuran: 6, warna: '#BDEFFA', kecepatan: 18, sudut: 20 },
+  { x: 22.2, y: 5.2, ukuran: 4, warna: '#3D90FF', kecepatan: 26, sudut: 67 },
+  { x: 36.1, y: 11.6, ukuran: 8, warna: '#BDEFFA', kecepatan: 14, sudut: 114 },
+  { x: 48.6, y: 6.4, ukuran: 4, warna: '#3D90FF', kecepatan: 30, sudut: 161 },
+  { x: 62.5, y: 9.0, ukuran: 6, warna: '#BDEFFA', kecepatan: 22, sudut: 208 },
+  { x: 76.4, y: 5.8, ukuran: 4, warna: '#3D90FF', kecepatan: 16, sudut: 255 },
+  { x: 90.3, y: 12.9, ukuran: 8, warna: '#BDEFFA', kecepatan: 28, sudut: 302 },
+  { x: 97.2, y: 25.8, ukuran: 6, warna: '#3D90FF', kecepatan: 20, sudut: 349 },
+  { x: 2.8, y: 38.7, ukuran: 4, warna: '#BDEFFA', kecepatan: 24, sudut: 36 },
+  { x: 4.2, y: 64.4, ukuran: 6, warna: '#3D90FF', kecepatan: 15, sudut: 83 },
+  { x: 50.0, y: 51.5, ukuran: 4, warna: '#BDEFFA', kecepatan: 27, sudut: 130 },
+  { x: 83.3, y: 88.9, ukuran: 6, warna: '#3D90FF', kecepatan: 19, sudut: 177 },
+  { x: 15.3, y: 45.0, ukuran: 5, warna: '#BDEFFA', kecepatan: 21, sudut: 45 },
+  { x: 30.5, y: 28.5, ukuran: 4, warna: '#3D90FF', kecepatan: 17, sudut: 95 },
+  { x: 55.0, y: 30.0, ukuran: 6, warna: '#3D90FF', kecepatan: 23, sudut: 140 },
+  { x: 68.0, y: 42.0, ukuran: 4, warna: '#BDEFFA', kecepatan: 29, sudut: 190 },
+  { x: 88.0, y: 55.0, ukuran: 5, warna: '#3D90FF', kecepatan: 19, sudut: 230 },
+  { x: 12.0, y: 78.0, ukuran: 6, warna: '#3D90FF', kecepatan: 25, sudut: 275 },
+  { x: 40.0, y: 82.0, ukuran: 4, warna: '#BDEFFA', kecepatan: 16, sudut: 320 },
+  { x: 70.0, y: 75.0, ukuran: 5, warna: '#BDEFFA', kecepatan: 28, sudut: 10 },
+];
 ---
 
-<section class="relative overflow-hidden bg-[linear-gradient(151.68deg,var(--color-campaign-navy)_0%,var(--color-campaign-indigo-deep)_76.06%,var(--color-campaign-indigo)_100%)]">
-  <div class="mx-auto flex max-w-[1440px] flex-col gap-10 px-6 pt-28 pb-16 md:px-8 lg:min-h-[776px] lg:flex-row lg:items-center lg:gap-[30px] lg:px-[72px] min-[1440px]:px-[100px] lg:py-[100px]">
+<section class="hero-bg relative overflow-hidden" aria-labelledby="hero-judul">
+  <!-- Partikel -->
+  <div class="hero-particles pointer-events-none absolute inset-0" aria-hidden="true">
+    {
+      partikel.map((p) => (
+        <span
+          class="hero-particle absolute rounded-full"
+          data-kecepatan={p.kecepatan}
+          data-sudut={p.sudut}
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            width: `${p.ukuran}px`,
+            height: `${p.ukuran}px`,
+            backgroundColor: p.warna,
+          }}
+        />
+      ))
+    }
+  </div>
+
+  <div
+    class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-4 px-6 pt-[102px] pb-[72px] md:px-14 lg:min-h-[696px] lg:flex-row lg:items-center lg:gap-[30px] lg:px-[100px] lg:pt-[100px] lg:pb-[100px]"
+  >
     <!-- Konten kiri -->
-    <div class="flex w-full flex-col items-start gap-3 lg:min-w-0 lg:flex-[605_1_0%]">
-      <div class="rounded-full bg-brand-50 px-3 py-1">
-        <p class="font-heading text-body-lg font-semibold text-brand-700">
-          “Growing with Science, Advancing with Technology!”
+    <div class="relative z-10 flex w-full flex-col items-start gap-3 lg:min-w-0 lg:flex-[605_1_0%]">
+      <div
+        class="hero-reveal flex items-center gap-2 rounded-full border border-white/20 bg-[rgb(30_43_101/0.6)] px-3 py-1 backdrop-blur-md max-md:w-full max-md:rounded-2xl"
+        style="--reveal-delay: 0s"
+      >
+        <span
+          class="relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-campaign-cyan px-2 py-0.5"
+        >
+          <span
+            aria-hidden="true"
+            class="hero-halo absolute left-2 top-2 size-1.5 rounded-full bg-brand-500"
+          ></span>
+          <span aria-hidden="true" class="relative size-1.5 rounded-full bg-brand-500"></span>
+          <span class="font-heading text-xs leading-[18px] font-semibold text-brand-500"
+            >TEMA</span
+          >
+        </span>
+        <p
+          class="min-w-0 font-heading text-xs leading-normal font-semibold text-[#FAFAFA] max-md:flex-1 md:text-[18px] md:leading-[27px] md:whitespace-nowrap"
+        >
+          Growing with Science, Advancing with Technology
         </p>
       </div>
-      <h1 class="font-heading text-h1 font-bold text-[#fafafa]">
+
+      <h1
+        id="hero-judul"
+        class="hero-reveal font-heading text-h1 font-bold text-[#FAFAFA]"
+        style="--reveal-delay: 0.08s"
+      >
         Wujudkan Prestasimu<br />di KESC &amp; KEYSI 2027
       </h1>
-      <p class="font-sans text-body-lg text-[#fafafa]">
+
+      <p
+        class="hero-reveal font-sans text-body-lg text-[#FAFAFA]"
+        style="--reveal-delay: 0.16s"
+      >
         King Expert Science Competition (KESC) merupakan kompetisi sains tingkat nasional
         tahunan yang diselenggarakan oleh King Expert dengan sistem daring (online) terpercaya
         untuk SD, SMP, SMA serta terbuka untuk Mahasiswa melalui cabang King Expert Young
@@ -23,21 +106,305 @@ import Button from './Button.astro';
         dan portofolio prestasi untuk persiapan beasiswa, persiapan OSN hingga pendaftaran
         SNBP dan PPDB!
       </p>
-      <div class="flex flex-col items-start gap-2 lg:flex-row lg:items-center lg:gap-4">
-        <Button variant="terang" size="large" href="https://forms.fillout.com/t/9w7zjLbFLAus" class="w-full lg:w-auto">Daftar Sekarang</Button>
-        <a href="#program" class="flex items-center gap-2 py-3 font-heading text-base font-semibold leading-4 text-[#fafafa] transition-colors hover:text-white/70">
+
+      <div
+        class="hero-reveal flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-4"
+        style="--reveal-delay: 0.24s"
+      >
+        <Button variant="terang" size="large" href={tautanDaftar} class="hero-cta cursor-pointer">
+          Daftar Sekarang
+        </Button>
+        <a
+          href={tautanProgram}
+          class="inline-flex cursor-pointer items-center gap-2 py-3 font-heading text-base leading-4 font-semibold text-[#FAFAFA] transition-colors duration-150 ease-standard hover:text-white/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+        >
           Lihat Program
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          <svg
+            class="h-4 w-4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
           </svg>
         </a>
       </div>
     </div>
-    <!-- Ilustrasi kanan (muncul mulai desktop) -->
-    <div class="w-full lg:w-auto lg:min-w-0 lg:flex-[637_1_0%]">
-      <img src="/images/hero-ilustrasi.png" alt="Ilustrasi siswa merayakan prestasi" width="1272" height="786" class="mx-auto w-full max-w-[637px] lg:max-w-none" />
+
+    <!-- Main Scene -->
+    <div
+      class="hero-reveal relative z-10 mx-auto h-[254px] w-full max-w-[637px] md:h-[470px] lg:mx-0 lg:min-w-0 lg:flex-[637_1_0%]"
+      style="--reveal-delay: 0s"
+    >
+      <img
+        src="/images/hero-ilustrasi.png"
+        alt="Ilustrasi siswa merayakan prestasi"
+        width="1274"
+        height="790"
+        fetchpriority="high"
+        class="absolute bottom-0 left-1/2 h-auto w-[327px] max-w-full -translate-x-1/2 md:left-0 md:w-[637px] md:translate-x-0"
+      />
+
+      <!-- Chip -->
+      <ul
+        aria-label="Keunggulan KESC"
+        class="absolute top-0 left-0 flex w-full flex-wrap gap-x-5 gap-y-[7px] md:left-[54px] md:w-[538px] md:gap-x-8 md:gap-y-3"
+      >
+        {
+          chips.map((chip) => (
+            <li
+              class="hero-chip flex items-center gap-1 rounded-full border border-white/20 bg-[rgb(30_43_101/0.6)] px-2.5 py-2 backdrop-blur-md md:gap-1.5 md:px-4 md:py-3"
+              style={{ animationDelay: chip.delay }}
+            >
+              <span class="font-heading text-xs leading-[18px] font-semibold text-[#FAFAFA] md:text-[18px] md:leading-[27px]">
+                {chip.angka}
+              </span>
+              <span class="font-sans text-[9px] leading-[14px] text-slate-300 md:text-sm md:leading-[19px]">
+                {chip.label}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
-  <!-- Ombek transisi ke section berikutnya -->
-  <img src="/images/wave-bawah.svg" alt="" class="absolute bottom-0 left-0 w-full" aria-hidden="true" />
+
+  <!-- Wave -->
+  <svg
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-[72px] w-full"
+    viewBox="0 0 1440 72"
+    preserveAspectRatio="none"
+    fill="none"
+  >
+    <path
+      d="M0 39.5999C240 3.59988 360 68.3999 720 39.5999C1080 10.7999 1200 3.59988 1440 39.5999V71.9999H0V39.5999Z"
+      fill="#F5F5F5"
+    ></path>
+  </svg>
 </section>
+
+<script>
+  // Partikel jalan bebas
+  (function initHeroParticles() {
+    const wadah = document.querySelector<HTMLElement>('.hero-particles');
+    if (!wadah || wadah.dataset.sparklesInit) return;
+    wadah.dataset.sparklesInit = '1';
+    const wadahEl = wadah;
+
+    const mediaGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mediaGerak.matches) return;
+
+    const titik = Array.from(
+      wadahEl.querySelectorAll<HTMLElement>('.hero-particle'),
+      (el, i) => {
+        const sudut = (Number(el.dataset.sudut || 0) * Math.PI) / 180;
+        const cepat = Number(el.dataset.kecepatan || 20);
+        return {
+          el,
+          xPersen: parseFloat(el.style.left) || 0,
+          yPersen: parseFloat(el.style.top) || 0,
+          x: 0,
+          y: 0,
+          vx: Math.cos(sudut) * cepat,
+          vy: Math.sin(sudut) * cepat,
+          fase: i * 1.3,
+        };
+      },
+    );
+    if (!titik.length) return;
+
+    let lebar = 0;
+    let tinggi = 0;
+    let rafId = 0;
+    let terakhir = 0;
+    let terlihat = true;
+
+    mediaGerak.addEventListener('change', (e) => {
+      if (e.matches && rafId) cancelAnimationFrame(rafId);
+    });
+
+    function ukur() {
+      const rect = wadahEl.getBoundingClientRect();
+      if (lebar && tinggi) {
+        const skalaX = rect.width / lebar;
+        const skalaY = rect.height / tinggi;
+        titik.forEach((t) => {
+          t.x *= skalaX;
+          t.y *= skalaY;
+        });
+      } else {
+        titik.forEach((t) => {
+          t.x = (t.xPersen / 100) * rect.width;
+          t.y = (t.yPersen / 100) * rect.height;
+        });
+      }
+      lebar = rect.width;
+      tinggi = rect.height;
+    }
+
+    function frame(now: number) {
+      rafId = requestAnimationFrame(frame);
+      if (!terlihat || document.hidden) {
+        terakhir = now;
+        return;
+      }
+      const dt = Math.min(0.05, (now - terakhir) / 1000 || 0);
+      terakhir = now;
+      titik.forEach((t) => {
+        t.x += t.vx * dt;
+        t.y += t.vy * dt;
+        if (t.x < -10) t.x = lebar + 8;
+        if (t.x > lebar + 10) t.x = -8;
+        if (t.y < -10) t.y = tinggi + 8;
+        if (t.y > tinggi + 10) t.y = -8;
+        t.fase += dt * 1.4;
+        t.el.style.opacity = (0.55 + 0.45 * Math.sin(t.fase)).toFixed(2);
+        t.el.style.transform = `translate3d(${t.x}px, ${t.y}px, 0)`;
+      });
+    }
+
+    function mulai() {
+      ukur();
+      titik.forEach((t) => {
+        t.el.style.left = '0';
+        t.el.style.top = '0';
+      });
+      window.addEventListener('resize', ukur);
+      const hero = wadahEl.closest('section');
+      if (hero) {
+        new IntersectionObserver((entries) => {
+          terlihat = entries[0].isIntersecting;
+        }).observe(hero);
+      }
+      terakhir = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+
+    mulai();
+    document.addEventListener('astro:page-load', () => {
+      if (!rafId) mulai();
+    });
+  })();
+</script>
+
+<style>
+  /* Latar hero */
+  .hero-bg {
+    background-image: linear-gradient(
+      109.45deg,
+      #1e2b65 0%,
+      #373c86 76.06%,
+      #5053a2 100%
+    );
+  }
+  @media (min-width: 48rem) {
+    .hero-bg {
+      background-image: linear-gradient(
+        129.3deg,
+        #1e2b65 0%,
+        #373c86 76.06%,
+        #5053a2 100%
+      );
+    }
+  }
+  @media (min-width: 75rem) {
+    .hero-bg {
+      background-image: linear-gradient(
+        151.68deg,
+        #1e2b65 0%,
+        #373c86 76.06%,
+        #5053a2 100%
+      );
+    }
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 50% 41.7% at 50% 91.7%,
+      rgb(0 85 224 / 0.35),
+      transparent 70%
+    );
+  }
+
+  /* Muncul pelan */
+  .hero-reveal {
+    opacity: 0;
+    animation: hero-rise 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: var(--reveal-delay, 0s);
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Chip melayang */
+  .hero-chip {
+    animation: hero-chip-float 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  @keyframes hero-chip-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  /* Halo dot TEMA */
+  .hero-halo {
+    opacity: 0.7;
+    animation: hero-halo-denyut 2s ease-out infinite;
+  }
+  @keyframes hero-halo-denyut {
+    from {
+      transform: scale(1);
+      opacity: 0.7;
+    }
+    to {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+
+  /* Partikel */
+  .hero-particles {
+    display: block;
+  }
+  .hero-particle {
+    opacity: 0.4;
+    will-change: transform, opacity;
+  }
+
+  /* Fokus CTA */
+  .hero-cta:focus-visible {
+    --tw-ring-color: #f5b903;
+    --tw-ring-offset-color: #ffffff;
+  }
+
+  /* Kalau gerak dimatikan */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-reveal {
+      animation: none;
+      opacity: 1;
+    }
+    .hero-chip,
+    .hero-halo {
+      animation: none;
+    }
+  }
+</style>
