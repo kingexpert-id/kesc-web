@@ -6,6 +6,11 @@ import Button from './Button.astro';
 const tautanDaftar = 'https://forms.fillout.com/t/9w7zjLbFLAus';
 const tautanPanduan = 'https://drive.google.com/drive/folders/1mniI0Fz2ibXmKlYtp7ihBY-Fv574LU0I';
 
+// Sisa hari Early Bird
+const akhirEB = new Date('2026-12-15T23:59:59+07:00').getTime();
+const sisaHari = Math.max(0, Math.ceil((akhirEB - Date.now()) / 86400000));
+const teksSisa = sisaHari > 0 ? `Berakhir ${sisaHari} hari lagi` : 'Berakhir 15 Desember 2026';
+
 // Chip
 const chips = [
   { teks: 'Telah Diikuti +900 Peserta KESC', delay: '0s' },
@@ -61,7 +66,7 @@ const partikel = [
   </div>
 
   <div
-    class="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center gap-4 px-6 pt-[102px] pb-[72px] md:px-14 lg:min-h-[664px] lg:flex-row lg:items-center lg:gap-[30px] lg:px-0 lg:pt-[100px] lg:pb-[100px]"
+    class="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center gap-4 px-6 pt-[102px] pb-[72px] md:px-14 lg:min-h-[664px] lg:flex-row lg:items-start lg:gap-[30px] lg:px-0 lg:pt-[120px] lg:pb-[100px]"
   >
     <!-- Konten kiri -->
     <div class="relative z-10 flex w-full flex-col items-start gap-4 lg:min-w-0 lg:flex-[605_1_0%]">
@@ -129,6 +134,76 @@ const partikel = [
           </a>
         </div>
       </div>
+
+      <!-- Box reminder Early Bird -->
+      <a
+        href={tautanDaftar}
+        target="_blank"
+        rel="noopener"
+        class="hero-kesc-reveal hero-kesc-reminder relative flex w-full max-w-[480px] flex-col gap-3 rounded-2xl border-2 border-yellow-500 bg-[#FFFBEB] p-4 shadow-[0_10px_24px_rgba(15,23,42,0.16)] transition duration-150 ease-standard hover:scale-[1.02] hover:shadow-[0_16px_32px_rgba(15,23,42,0.2)] motion-reduce:transition-none motion-reduce:hover:transform-none"
+        style="--reveal-delay: 0.4s"
+      >
+        <span class="flex items-center gap-2">
+          <span class="flex items-center gap-1.5 rounded-full bg-[#1E2B65] px-2.5 py-1 font-heading text-[11px] leading-[16px] font-bold tracking-wider text-white uppercase">
+            <svg
+              class="size-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"></path>
+              <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14"></path>
+              <path d="M8 6v8"></path>
+            </svg>
+            Pengumuman
+          </span>
+          <span class="ml-auto flex items-center gap-1.5 rounded-full bg-yellow-500 px-2.5 py-1 font-heading text-[11px] leading-[16px] font-bold whitespace-nowrap text-slate-900">
+            <span class="relative size-2 shrink-0">
+              <span class="absolute inset-0 animate-ping rounded-full bg-slate-900 opacity-75 motion-reduce:animate-none"></span>
+              <span class="absolute inset-0 rounded-full bg-slate-900"></span>
+            </span>
+            <span class="hero-kesc-sisa-hari">{teksSisa}</span>
+          </span>
+        </span>
+
+        <span class="flex items-start gap-3">
+          <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#BDEFFA]">
+            <svg
+              class="size-6 text-brand-500"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 8.936V5L20.932 4.482L20.732 4L20.414 3.586L20 3.268L19.518 3.068L19 3H5L4.482 3.068L4 3.268L3.586 3.586L3.268 4L3.068 4.482L3 5V19L3.068 19.518L3.268 20L3.586 20.414L4 20.732L4.482 20.932L5 21H8.935"></path>
+              <circle cx="17" cy="17" r="4.125"></circle>
+              <path d="M8 2V5"></path>
+              <path d="M16 2V5"></path>
+              <path d="M3 9H12.873"></path>
+              <path d="M17 15.5V17.2L18 17.825"></path>
+            </svg>
+          </span>
+
+          <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span class="font-heading text-lg leading-6 font-bold text-slate-900">
+              Fase Early Bird
+            </span>
+            <span class="font-sans text-sm leading-[21px] text-slate-600 md:whitespace-nowrap">
+              Daftar sekarang sebelum <span class="font-semibold text-slate-900">Fase Regular</span>, kamu hemat 5%
+            </span>
+            <span class="font-sans text-xs leading-[18px] tracking-[0.3px] text-slate-500">
+              6 Nov – 15 Des 2026
+            </span>
+          </span>
+        </span>
+      </a>
     </div>
 
     <!-- Main Scene -->
@@ -189,6 +264,15 @@ const partikel = [
 </section>
 
 <script>
+  // Sisa hari Early Bird
+  (function initHeroKescSisaHari() {
+    const el = document.querySelector('.hero-kesc-sisa-hari');
+    if (!el) return;
+    const akhir = new Date('2026-12-15T23:59:59+07:00').getTime();
+    const sisa = Math.ceil((akhir - Date.now()) / 86400000);
+    el.textContent = sisa > 0 ? `Berakhir ${sisa} hari lagi` : 'Berakhir 15 Desember 2026';
+  })();
+
   // Partikel jalan bebas
   (function initHeroKescParticles() {
     const wadah = document.querySelector<HTMLElement>('.hero-kesc-particles');

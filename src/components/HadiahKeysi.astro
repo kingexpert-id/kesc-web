@@ -4,7 +4,7 @@ import PricingBox from './PricingBox.astro';
 const tautanDaftar = 'https://forms.fillout.com/t/9w7zjLbFLAus'; // TODO: konfirmasi link KEYSI
 
 const wave = `<svg width="100%" height="100%" viewBox="0 0 1440 56.7745" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 24.3745C240 -11.6255 360 53.1745 720 24.3745C1080 -4.42546 1200 -11.6255 1440 24.3745V56.7745H0V24.3745Z" fill="#F5F5F5"/></svg>`;
-const ikonInfo = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16v-4" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8h.01" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ikonInfo = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10" stroke="#004AAD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16v-4" stroke="#004AAD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8h.01" stroke="#004AAD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const hadiah = ['Uang pembinaan', 'Plakat', 'Sertifikat resmi'];
 const kategoriSpesial = [
@@ -96,9 +96,9 @@ const kategoriSpesial = [
     </div>
 
     <!-- Catatan penjurian -->
-    <div class="reveal reveal-fade flex w-full items-center gap-4 rounded-2xl bg-[#F0F6FF] p-6" style="--reveal-delay: 0.1s">
+    <div class="reveal reveal-fade flex w-full items-center gap-4 rounded-2xl border border-brand-300 bg-brand-50 p-6" style="--reveal-delay: 0.1s">
       <span class="block size-6 shrink-0" set:html={ikonInfo} />
-      <p class="text-body text-slate-600">
+      <p class="flex-1 font-sans text-body-sm text-slate-600">
         Catatan : Penjurian KEYSI 2027 dilakukan secara gabungan dari seluruh topik yang kamu pilih
         (bukan per-topik). Jadi, kamu tetap bersaing dan berkesempatan menang bersama seluruh
         peserta, apapun topik yang kamu angkat dalam esaimu!
