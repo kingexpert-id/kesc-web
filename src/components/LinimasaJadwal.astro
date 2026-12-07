@@ -179,7 +179,7 @@ const deskripsiJumlah = {
 ---
 
 <section
-  class="w-full bg-[#F5F5F5] px-6 py-8 md:px-14 md:py-12 lg:px-[100px] lg:py-16"
+  class="w-full bg-[#F5F5F5] px-6 py-8 md:px-14 md:py-12 lg:px-8 lg:py-16"
   data-linimasa
 >
   <div class="mx-auto w-full max-w-[1240px]">
@@ -217,7 +217,8 @@ const deskripsiJumlah = {
             class:list={[
               'flex min-h-11 items-center justify-center rounded-md px-2 py-3',
               'font-["Poppins"] text-sm font-semibold leading-[1.45]',
-              'transition-colors duration-200',
+              'cursor-pointer transition-colors duration-150 ease-standard',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white',
               filter === 'Semua'
                 ? 'bg-[#004AAD] text-[#FAFAFA]'
                 : 'bg-transparent text-[#475569] hover:bg-[#F1F5F9]',
@@ -232,7 +233,7 @@ const deskripsiJumlah = {
     <!-- Rentang tanggal dan jumlah kegiatan -->
     <div class="mt-8 flex flex-col gap-1 text-sm md:flex-row md:flex-wrap md:items-center md:gap-3">
       <p class="font-['Poppins'] font-semibold leading-[1.45] text-[#1E2B65]">
-        06 Nov 2026 — 24 Jan 2027
+        06 Nov 2026 – 24 Jan 2027
       </p>
 
       <p class="font-['Noto_Sans'] leading-[1.65] text-[#475569]">
@@ -328,7 +329,9 @@ const deskripsiJumlah = {
                     {item.cta && (
                       <a
                         href="https://forms.fillout.com/t/9w7zjLbFLAus"
-                        class="inline-flex h-10 items-center justify-center rounded-2xl bg-[#004AAD] px-4 font-['Poppins'] text-sm font-semibold leading-[1.45] text-[#FAFAFA] lg:hidden"
+                        target="_blank"
+                        rel="noopener"
+                        class="inline-flex h-10 cursor-pointer items-center justify-center self-start rounded-2xl bg-[#004AAD] px-4 font-['Poppins'] text-sm font-semibold leading-[1.45] text-[#FAFAFA] transition-colors duration-150 ease-standard hover:bg-[#003985] active:bg-[#032E68] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5F5F5]"
                       >
                         Daftar Sekarang
                       </a>
@@ -362,7 +365,7 @@ const deskripsiJumlah = {
         <path d="M12 8h.01"></path>
       </svg>
 
-      <p class="font-['Noto_Sans'] text-xs leading-[1.65] text-[#475569] md:text-sm">
+      <p class="font-['Noto_Sans'] text-sm leading-[1.65] text-[#475569]">
         Jarak antarkegiatan disesuaikan dengan isi, bukan skala durasi tanggal.
         Kegiatan pada tanggal yang sama tetap ditampilkan terpisah.
       </p>
@@ -491,13 +494,13 @@ const deskripsiJumlah = {
 
   @media (min-width: 768px) {
     .timeline-events::before {
-      left: 148px;
+      left: 147px;
     }
   }
 
   @media (min-width: 1024px) {
     .timeline-events::before {
-      left: 192px;
+      left: 191px;
     }
   }
 </style>

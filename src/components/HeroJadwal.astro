@@ -1,20 +1,340 @@
 ---
-const wave = `<svg width="100%" height="100%" viewBox="0 0 1440 56.7745" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0 24.3745C240 -11.6255 360 53.1745 720 24.3745C1080 -4.42546 1200 -11.6255 1440 24.3745V56.7745H0V24.3745Z" fill="#F5F5F5"/></svg>`;
+// Hero - Jadwal 2027
+import Breadcrumb from './Breadcrumb.astro';
+
+// Sisa hari Early Bird
+const akhirEB = new Date('2026-12-15T23:59:59+07:00').getTime();
+const sisaHari = Math.max(0, Math.ceil((akhirEB - Date.now()) / 86400000));
+const teksSisa = sisaHari > 0 ? `Berakhir ${sisaHari} hari lagi` : 'Berakhir 15 Desember 2026';
+
+// Partikel
+const partikel = [
+  { x: 8.3, y: 7.7, ukuran: 6, warna: '#BDEFFA', kecepatan: 18, sudut: 20 },
+  { x: 22.2, y: 5.2, ukuran: 4, warna: '#3D90FF', kecepatan: 26, sudut: 67 },
+  { x: 36.1, y: 11.6, ukuran: 8, warna: '#BDEFFA', kecepatan: 14, sudut: 114 },
+  { x: 48.6, y: 6.4, ukuran: 4, warna: '#3D90FF', kecepatan: 30, sudut: 161 },
+  { x: 62.5, y: 9.0, ukuran: 6, warna: '#BDEFFA', kecepatan: 22, sudut: 208 },
+  { x: 76.4, y: 5.8, ukuran: 4, warna: '#3D90FF', kecepatan: 16, sudut: 255 },
+  { x: 90.3, y: 12.9, ukuran: 8, warna: '#BDEFFA', kecepatan: 28, sudut: 302 },
+  { x: 97.2, y: 25.8, ukuran: 6, warna: '#3D90FF', kecepatan: 20, sudut: 349 },
+  { x: 2.8, y: 38.7, ukuran: 4, warna: '#BDEFFA', kecepatan: 24, sudut: 36 },
+  { x: 4.2, y: 64.4, ukuran: 6, warna: '#3D90FF', kecepatan: 15, sudut: 83 },
+  { x: 50.0, y: 51.5, ukuran: 4, warna: '#BDEFFA', kecepatan: 27, sudut: 130 },
+  { x: 83.3, y: 88.9, ukuran: 6, warna: '#3D90FF', kecepatan: 19, sudut: 177 },
+  { x: 15.3, y: 45.0, ukuran: 5, warna: '#BDEFFA', kecepatan: 21, sudut: 45 },
+  { x: 30.5, y: 28.5, ukuran: 4, warna: '#3D90FF', kecepatan: 17, sudut: 95 },
+  { x: 55.0, y: 30.0, ukuran: 6, warna: '#3D90FF', kecepatan: 23, sudut: 140 },
+  { x: 68.0, y: 42.0, ukuran: 4, warna: '#BDEFFA', kecepatan: 29, sudut: 190 },
+  { x: 88.0, y: 55.0, ukuran: 5, warna: '#3D90FF', kecepatan: 19, sudut: 230 },
+  { x: 12.0, y: 78.0, ukuran: 6, warna: '#3D90FF', kecepatan: 25, sudut: 275 },
+  { x: 40.0, y: 82.0, ukuran: 4, warna: '#BDEFFA', kecepatan: 16, sudut: 320 },
+  { x: 70.0, y: 75.0, ukuran: 5, warna: '#BDEFFA', kecepatan: 28, sudut: 10 },
+];
 ---
 
-<section
-  class="relative overflow-clip px-6 pt-28 pb-16 md:px-14 lg:px-[100px] lg:pt-[100px] lg:pb-[100px] min-[1440px]:px-[100px]"
-  style="background-image: linear-gradient(162.61deg, #1E2B65 0%, #373C86 76.06%, #5053A2 100%);"
->
-  <div class="flex w-full max-w-[605px] flex-col items-start gap-3">
-    <h1 class="text-h1 font-bold text-[#FAFAFA]">Jadwal KESC &amp; KEYSI 2027</h1>
-    <p class="text-h3 font-semibold text-[#FAFAFA]">
-      Ikuti setiap tahap kompetisi, dari pendaftaran hingga pengumuman pemenang.
-    </p>
+<section class="hero-jadwal-bg relative overflow-hidden lg:px-8" aria-labelledby="hero-jadwal-judul">
+  <!-- Partikel -->
+  <div class="hero-jadwal-particles pointer-events-none absolute inset-0" aria-hidden="true">
+    {
+      partikel.map((p) => (
+        <span
+          class="hero-jadwal-particle absolute rounded-full"
+          data-kecepatan={p.kecepatan}
+          data-sudut={p.sudut}
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            width: `${p.ukuran}px`,
+            height: `${p.ukuran}px`,
+            backgroundColor: p.warna,
+          }}
+        />
+      ))
+    }
   </div>
+
   <div
-    class="pointer-events-none absolute inset-x-0 bottom-0 h-8 overflow-hidden lg:h-[72px]"
+    class="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center gap-4 px-6 pt-[102px] pb-[72px] md:px-14 lg:min-h-[451px] lg:flex-row lg:items-center lg:gap-[30px] lg:px-0 lg:pt-[100px] lg:pb-[100px]"
+  >
+    <!-- Konten kiri -->
+    <div class="relative z-10 flex w-full flex-col items-start gap-4 lg:w-[605px] lg:shrink-0">
+      <div class="hero-jadwal-reveal" style="--reveal-delay: 0s">
+        <Breadcrumb halaman="Jadwal" />
+      </div>
+
+      <div class="flex w-full flex-col items-start gap-3">
+        <h1
+          id="hero-jadwal-judul"
+          class="hero-jadwal-reveal font-heading text-h1 font-bold text-[#FAFAFA]"
+          style="--reveal-delay: 0.08s"
+        >
+          Jadwal KESC &amp; KEYSI 2027
+        </h1>
+
+        <p
+          class="hero-jadwal-reveal font-heading text-h3 font-semibold text-[#FAFAFA]"
+          style="--reveal-delay: 0.16s"
+        >
+          Ikuti setiap tahap kompetisi, dari pendaftaran hingga pengumuman pemenang.
+        </p>
+      </div>
+    </div>
+
+    <!-- Card Pendaftaran -->
+    <div
+      class="hero-jadwal-reveal hero-jadwal-card relative flex w-full max-w-[430px] flex-col gap-4 rounded-2xl bg-[#FAFAFA] p-6 shadow-[0_1px_1.5px_rgba(15,23,42,0.1)] transition duration-150 ease-standard hover:scale-[1.02] hover:shadow-[0_10px_24px_rgba(15,23,42,0.16)] motion-reduce:transition-none motion-reduce:hover:transform-none lg:absolute lg:top-[108px] lg:right-0 lg:w-[430px] lg:max-w-none"
+      style="--reveal-delay: 0s"
+    >
+      <div class="flex w-full items-center gap-3">
+        <span class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#BDEFFA]">
+          <svg
+            class="size-6 text-brand-500"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 8.936V5L20.932 4.482L20.732 4L20.414 3.586L20 3.268L19.518 3.068L19 3H5L4.482 3.068L4 3.268L3.586 3.586L3.268 4L3.068 4.482L3 5V19L3.068 19.518L3.268 20L3.586 20.414L4 20.732L4.482 20.932L5 21H8.935"></path>
+            <circle cx="17" cy="17" r="4.125"></circle>
+            <path d="M8 2V5"></path>
+            <path d="M16 2V5"></path>
+            <path d="M3 9H12.873"></path>
+            <path d="M17 15.5V17.2L18 17.825"></path>
+          </svg>
+        </span>
+        <span class="font-heading text-base leading-4 font-semibold whitespace-nowrap text-slate-900">
+          Fase Early Bird
+        </span>
+        <span class="min-w-px flex-1" aria-hidden="true"></span>
+        <span class="font-heading text-base leading-4 font-semibold whitespace-nowrap text-[#16A34A]">
+          Dibuka
+        </span>
+      </div>
+
+      <p class="font-heading text-h3 font-semibold text-slate-900">
+        Pendaftaran KESC &amp; KEYSI 2027
+      </p>
+
+      <p class="font-sans text-body text-slate-500">Daftar sekarang dan hemat 5%.</p>
+
+      <div class="flex w-full flex-wrap items-center gap-3">
+        <span
+          class="flex items-center justify-center rounded-full bg-yellow-500 px-3 py-1.5 font-heading text-sm leading-[21px] font-semibold whitespace-nowrap text-slate-900"
+        >
+          <span class="hero-jadwal-sisa-hari">{teksSisa}</span>
+        </span>
+        <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-slate-500">
+          6 Nov – 15 Des 2026
+        </span>
+      </div>
+
+      <a
+        href="https://forms.fillout.com/t/9w7zjLbFLAus"
+        target="_blank"
+        rel="noopener"
+        class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-500 px-6 font-heading text-base font-semibold text-white transition-colors duration-150 ease-standard hover:bg-brand-600 active:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+      >
+        Daftar Sekarang
+        <svg
+          class="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Wave -->
+  <svg
     aria-hidden="true"
-    set:html={wave}
-  ></div>
+    class="pointer-events-none absolute inset-x-0 bottom-0 h-[56.7745px] w-full"
+    viewBox="0 0 1440 56.7745"
+    preserveAspectRatio="none"
+    fill="none"
+  >
+    <path
+      d="M0 24.3745C240 -11.6255 360 53.1745 720 24.3745C1080 -4.42546 1200 -11.6255 1440 24.3745V56.7745H0V24.3745Z"
+      fill="#F5F5F5"
+    ></path>
+  </svg>
 </section>
+
+<script>
+  // Sisa hari Early Bird
+  (function initHeroJadwalSisaHari() {
+    const el = document.querySelector('.hero-jadwal-sisa-hari');
+    if (!el) return;
+    const akhir = new Date('2026-12-15T23:59:59+07:00').getTime();
+    const sisa = Math.ceil((akhir - Date.now()) / 86400000);
+    el.textContent = sisa > 0 ? `Berakhir ${sisa} hari lagi` : 'Berakhir 15 Desember 2026';
+  })();
+
+  // Partikel jalan bebas
+  (function initHeroJadwalParticles() {
+    const wadah = document.querySelector<HTMLElement>('.hero-jadwal-particles');
+    if (!wadah || wadah.dataset.sparklesInit) return;
+    wadah.dataset.sparklesInit = '1';
+    const wadahEl = wadah;
+
+    const mediaGerak = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mediaGerak.matches) return;
+
+    const titik = Array.from(
+      wadahEl.querySelectorAll<HTMLElement>('.hero-jadwal-particle'),
+      (el, i) => {
+        const sudut = (Number(el.dataset.sudut || 0) * Math.PI) / 180;
+        const cepat = Number(el.dataset.kecepatan || 20);
+        return {
+          el,
+          xPersen: parseFloat(el.style.left) || 0,
+          yPersen: parseFloat(el.style.top) || 0,
+          x: 0,
+          y: 0,
+          vx: Math.cos(sudut) * cepat,
+          vy: Math.sin(sudut) * cepat,
+          fase: i * 1.3,
+        };
+      },
+    );
+    if (!titik.length) return;
+
+    let lebar = 0;
+    let tinggi = 0;
+    let rafId = 0;
+    let terakhir = 0;
+    let terlihat = true;
+
+    mediaGerak.addEventListener('change', (e) => {
+      if (e.matches && rafId) cancelAnimationFrame(rafId);
+    });
+
+    function ukur() {
+      const rect = wadahEl.getBoundingClientRect();
+      if (lebar && tinggi) {
+        const skalaX = rect.width / lebar;
+        const skalaY = rect.height / tinggi;
+        titik.forEach((t) => {
+          t.x *= skalaX;
+          t.y *= skalaY;
+        });
+      } else {
+        titik.forEach((t) => {
+          t.x = (t.xPersen / 100) * rect.width;
+          t.y = (t.yPersen / 100) * rect.height;
+        });
+      }
+      lebar = rect.width;
+      tinggi = rect.height;
+    }
+
+    function frame(now: number) {
+      rafId = requestAnimationFrame(frame);
+      if (!terlihat || document.hidden) {
+        terakhir = now;
+        return;
+      }
+      const dt = Math.min(0.05, (now - terakhir) / 1000 || 0);
+      terakhir = now;
+      titik.forEach((t) => {
+        t.x += t.vx * dt;
+        t.y += t.vy * dt;
+        if (t.x < -10) t.x = lebar + 8;
+        if (t.x > lebar + 10) t.x = -8;
+        if (t.y < -10) t.y = tinggi + 8;
+        if (t.y > tinggi + 10) t.y = -8;
+        t.fase += dt * 1.4;
+        t.el.style.opacity = (0.55 + 0.45 * Math.sin(t.fase)).toFixed(2);
+        t.el.style.transform = `translate3d(${t.x}px, ${t.y}px, 0)`;
+      });
+    }
+
+    function mulai() {
+      ukur();
+      titik.forEach((t) => {
+        t.el.style.left = '0';
+        t.el.style.top = '0';
+      });
+      window.addEventListener('resize', ukur);
+      const hero = wadahEl.closest('section');
+      if (hero) {
+        new IntersectionObserver((entries) => {
+          terlihat = entries[0].isIntersecting;
+        }).observe(hero);
+      }
+      terakhir = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+
+    mulai();
+    document.addEventListener('astro:page-load', () => {
+      if (!rafId) mulai();
+    });
+  })();
+</script>
+
+<style>
+  /* Latar hero */
+  .hero-jadwal-bg {
+    background-image: linear-gradient(
+      162.61deg,
+      #1e2b65 0%,
+      #373c86 76.06%,
+      #5053a2 100%
+    );
+  }
+  .hero-jadwal-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 50% 41.7% at 50% 91.7%,
+      rgb(0 85 224 / 0.35),
+      transparent 70%
+    );
+  }
+
+  /* Muncul pelan */
+  .hero-jadwal-reveal {
+    opacity: 0;
+    animation: hero-jadwal-rise 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: var(--reveal-delay, 0s);
+  }
+  @keyframes hero-jadwal-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Partikel */
+  .hero-jadwal-particles {
+    display: block;
+  }
+  .hero-jadwal-particle {
+    opacity: 0.4;
+    will-change: transform, opacity;
+  }
+
+  /* Kalau gerak dimatikan */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-jadwal-reveal {
+      animation: none;
+      opacity: 1;
+    }
+  }
+</style>

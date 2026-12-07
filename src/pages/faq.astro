@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import HeroHalaman from '../components/HeroHalaman.astro';
+import HeroFaq from '../components/HeroFaq.astro';
 import BantuanJadwal from '../components/BantuanJadwal.astro';
 
 // Item FAQ — item pertama terbuka secara default (sesuai desain)
@@ -53,10 +53,7 @@ const daftarFaq = [
 
 <BaseLayout title="FAQ | KESC & KEYSI 2027" description="Pertanyaan yang sering diajukan seputar KESC & KEYSI 2027, perbedaan KESC dan KEYSI, jadwal pendaftaran, biaya, dan kontak Admin King Expert.">
   <Navbar />
-  <HeroHalaman
-    judul="Frequently Asked Questions (FAQ)"
-    subjudul="Jawaban untuk pertanyaan seputar program, pendaftaran, dan biaya kompetisi."
-  />
+  <HeroFaq />
 
   <!-- Section FAQ Umum -->
   <section class="bg-[#F5F5F5] px-6 py-16 md:px-[100px]">

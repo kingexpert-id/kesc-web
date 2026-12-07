@@ -38,7 +38,7 @@ const partikel = [
 ];
 ---
 
-<section class="hero-bg relative overflow-hidden" aria-labelledby="hero-judul">
+<section class="hero-bg relative overflow-hidden lg:px-8" aria-labelledby="hero-judul">
   <!-- Partikel -->
   <div class="hero-particles pointer-events-none absolute inset-0" aria-hidden="true">
     {
@@ -60,7 +60,7 @@ const partikel = [
   </div>
 
   <div
-    class="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center gap-4 px-6 pt-[102px] pb-[72px] md:px-14 lg:min-h-[696px] lg:flex-row lg:items-center lg:gap-[30px] lg:px-[100px] lg:pt-[100px] lg:pb-[100px]"
+    class="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center gap-4 px-6 pt-[102px] pb-[72px] md:px-14 lg:min-h-[696px] lg:flex-row lg:items-center lg:gap-[30px] lg:px-0 lg:pt-[100px] lg:pb-[100px]"
   >
     <!-- Konten kiri -->
     <div class="relative z-10 flex w-full flex-col items-start gap-3 lg:min-w-0 lg:flex-[605_1_0%]">
@@ -108,10 +108,10 @@ const partikel = [
       </p>
 
       <div
-        class="hero-reveal flex flex-col items-start gap-2 md:flex-row md:items-center md:gap-4"
+        class="hero-reveal flex w-full flex-col items-stretch gap-2 lg:flex-row lg:items-center lg:gap-4"
         style="--reveal-delay: 0.24s"
       >
-        <Button variant="terang" size="large" href={tautanDaftar} class="hero-cta cursor-pointer">
+        <Button variant="terang" size="large" href={tautanDaftar} class="hero-cta w-full cursor-pointer lg:w-auto">
           Daftar Sekarang
         </Button>
         <a

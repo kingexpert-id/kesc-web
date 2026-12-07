@@ -1,5 +1,5 @@
-
 ---
+// PricingBox — Biaya Pendaftaran KESC & KEYSI 2027
 interface PriceTier {
   harga: string;
   periode: string;
@@ -12,166 +12,283 @@ interface Props {
   regular: PriceTier;
   early: PriceTier;
   catatan?: string;
+  fitur?: string[];
 }
 
-const {
-  program,
-  tautanDaftar,
-  regular,
-  early,
-  catatan,
-} = Astro.props;
+const { program, tautanDaftar, regular, early, catatan, fitur } = Astro.props;
 
 const isKeysi = program === 'KEYSI';
 
-const eyebrow = isKeysi
-  ? 'PENDAFTARAN KEYSI 2027'
-  : 'PENDAFTARAN KESC 2027';
-
+const eyebrow = isKeysi ? 'PENDAFTARAN KEYSI 2027' : 'PENDAFTARAN KESC 2027';
 const judul = isKeysi
   ? 'Biaya Pendaftaran Kompetisi KEYSI 2027'
   : 'Biaya Pendaftaran Kompetisi Sains KESC 2027';
+const satuan = isKeysi ? '/peserta atau tim' : '/peserta';
+const labelCta = isKeysi ? 'Daftar KEYSI 2027' : 'Daftar KESC 2027';
+const regularBerakhirLabel = isKeysi ? 'Berakhir 18 Januari 2027' : 'Berakhir 12 Januari 2027';
 
-const satuan = isKeysi
-  ? '/peserta atau tim'
-  : '/peserta';
-
-const labelCta = isKeysi
-  ? 'Daftar KEYSI 2027'
-  : 'Daftar KESC 2027';
+// Fitur KESC (Figma); KEYSI memakai prop fitur dari parent
+const fiturKesc = [
+  'Raih Uang tunai untuk Juara 1, 2, dan 3 di tingkat Nasional Round',
+  'Medali dan sertifikat fisik (untuk juara 1, 2, dan 3 di tingkat Nasional Round)',
+  'E-sertifikat partisipasi bagi seluruh peserta KESC 2027.',
+  'Pemenang dibantu proses kurasi prestasi di Puspresnas Kemendikdasmen',
+];
+const daftarFitur = fitur ?? fiturKesc;
 ---
 
-<section class="mx-auto flex w-full max-w-[1240px] flex-col items-center gap-6 lg:gap-8">
-
+<section
+  class="pricing-box phase-eb mx-auto flex w-full max-w-[1240px] flex-col items-center gap-8"
+  data-pricing-box
+  data-program={program}
+>
   <!-- Header -->
   <header class="flex w-full flex-col items-center gap-2 text-center">
-
     <p class="font-heading text-xs leading-[17px] font-semibold tracking-[1px] text-brand-500">
       {eyebrow}
     </p>
-
-    <h2 class="text-h2 font-heading font-semibold text-slate-900">
-      {judul}
-    </h2>
-
-    <p class="text-body text-slate-600">
-      Dua periode harga — makin daftar awal, makin hemat
-    </p>
-
+    <h2 class="text-h2 font-heading font-semibold text-slate-900">{judul}</h2>
+    <p class="text-body text-slate-600">Dua periode harga, makin daftar awal, makin hemat</p>
   </header>
 
-    <!-- Pricing Cards -->
-    <div class="mx-auto grid w-full max-w-[844px] grid-cols-1 gap-6 md:grid-cols-[280px_426px] md:gap-4 lg:grid-cols-[320px_500px] lg:gap-6">
-
+  <!-- Kartu harga -->
+  <div class="mx-auto flex w-full max-w-[1024px] flex-col items-center gap-6 lg:flex-row lg:items-stretch lg:gap-6">
     <!-- Regular -->
-    <article class="order-2 flex w-full flex-col items-start gap-2 rounded-2xl border border-slate-200 bg-[#FAFAFA] p-6 shadow-[0_1px_3px_rgba(15,23,42,0.10)] md:order-1 md:h-[378px] md:w-[280px] md:shrink-0 md:p-8 lg:w-[320px]">
-
-      <span class="rounded-full bg-slate-100 px-3 py-2 text-xs leading-[17px] font-semibold tracking-[1px] text-slate-700">
+    <article class="pricing-regular-card order-2 flex w-full flex-col items-start gap-3 rounded-3xl border border-slate-200 bg-slate-100 p-6 text-slate-600 shadow-[0_10px_12px_rgba(15,23,42,0.14)] lg:order-1 lg:w-[500px] lg:shrink-0 lg:p-8">
+      <!-- Chip -->
+      <span class="pricing-chip rounded-full bg-slate-300 px-3 py-2 font-heading text-xs leading-[17px] font-semibold">
         REGULAR
       </span>
-
-      <h3 class="text-h3 font-heading font-semibold text-slate-900">
-        Regular
-      </h3>
-
-      <p class="text-h1 font-heading font-bold text-slate-900">
-        {regular.harga}
-      </p>
-
-      <p class="text-xs leading-[17px] tracking-[0.3px] text-slate-600">
-        {satuan}
-      </p>
-
-      <p class="text-body-sm tracking-[0.3px] text-slate-600">
-        {regular.periode}
-      </p>
-
-      <p class="text-body-sm tracking-[0.3px] text-slate-600">
-        {regular.keterangan}
-      </p>
-
-      <div class="min-h-2 flex-1"></div>
-
+      <!-- Judul -->
+      <h3 class="pricing-judul text-h3 font-heading font-semibold">Regular</h3>
+      <!-- Countdown terang -->
+      <div class="pricing-countdown hide-eb hide-closed flex w-full flex-wrap items-center gap-x-4 gap-y-2" data-countdown="regular">
+        <p class="min-w-[113px] flex-1 font-heading text-2xl leading-[31px] font-semibold whitespace-nowrap text-slate-900">Berakhir dalam</p>
+        <div class="flex items-center gap-4 whitespace-nowrap">
+          <div class="flex items-center justify-center gap-1 rounded-xl border border-brand-100 bg-brand-50 px-6 py-1">
+            <span class="font-heading text-2xl leading-[31px] font-semibold text-brand-500" data-hari>0</span>
+            <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-slate-600">Hari</span>
+          </div>
+          <div class="flex items-center justify-center gap-1 rounded-xl border border-brand-100 bg-brand-50 px-6 py-1">
+            <span class="font-heading text-2xl leading-[31px] font-semibold text-brand-500" data-jam>0</span>
+            <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-slate-600">Jam</span>
+          </div>
+        </div>
+      </div>
+      <!-- Baris harga -->
+      <div class="pricing-harga flex w-full flex-col gap-1">
+        <p class="text-h1 font-heading font-bold">{regular.harga}</p>
+        <p class="pricing-satuan font-sans text-xs leading-[17px] tracking-[0.3px] text-slate-600">{satuan}</p>
+      </div>
+      <!-- Periode -->
+      <p class="pricing-tanggal text-body-sm tracking-[0.3px]">{regular.periode}</p>
+      <!-- Keterangan -->
+      <p class="pricing-keterangan text-body-sm tracking-[0.3px]">{regular.keterangan}</p>
+      <!-- Fitur -->
+      <ul class="flex w-full flex-col gap-2">
+        {daftarFitur.map((f) => (
+          <li class="flex items-start gap-2">
+            <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" fill="#94A3B8" />
+              <path d="M5 10.25L8.5 13.75L15 6.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <p class="pricing-fitur min-w-0 flex-1 text-body-sm tracking-[0.3px]">{f}</p>
+          </li>
+        ))}
+      </ul>
+      <!-- CTA aktif -->
       <a
         href={tautanDaftar}
         target="_blank"
         rel="noopener noreferrer"
-        class="flex h-12 w-full items-center justify-center rounded-2xl border border-brand-500 px-6 text-base font-heading font-semibold text-brand-500 transition hover:bg-brand-50"
+        class="hide-eb hide-closed flex h-12 w-full shrink-0 items-center justify-center rounded-2xl bg-brand-500 px-6 font-heading text-base font-semibold text-white transition hover:bg-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
       >
         {labelCta}
       </a>
-
+      <!-- CTA nonaktif -->
+      <span aria-disabled="true" class="hide-regular flex h-12 w-full shrink-0 cursor-not-allowed items-center justify-center rounded-2xl bg-brand-50 px-6 font-heading text-base font-semibold text-slate-900 opacity-50">
+        {labelCta}
+      </span>
+      <!-- Catatan kartu -->
+      <p class="pricing-catatan hide-regular hide-closed w-full text-center font-sans text-xs leading-[17px] tracking-[0.3px]">Pendaftaran Regular dibuka 16 Desember 2026</p>
+      <p class="pricing-catatan hide-eb hide-closed w-full text-center font-sans text-xs leading-[17px] tracking-[0.3px]">{regularBerakhirLabel}</p>
+      <p class="pricing-catatan hide-eb hide-regular w-full text-center font-sans text-xs leading-[17px] tracking-[0.3px]">Pendaftaran sudah ditutup.</p>
     </article>
 
     <!-- Early Bird -->
-    <article class="relative order-1 flex w-full flex-col items-start gap-2 rounded-2xl bg-gradient-to-b from-brand-500 to-brand-600 p-6 text-white shadow-[0_10px_24px_rgba(15,23,42,0.14)] md:order-2 md:h-[378px] md:w-[426px] md:shrink-0 md:p-8 lg:w-[500px]">
-
-    <div
-      class="absolute -top-4 left-1/2 z-[8] flex h-[29px] w-[128px] -translate-x-1/2 items-center justify-center rounded-full bg-[#F5B903] px-3 py-1"
-      >
-      <span class="font-sans text-[14px] leading-[21px] font-normal tracking-[0.3px] text-[#0F172A]">
-      Paling Hemat
-      </span>
-    </div>
-
-      <span class="rounded-full bg-white/15 px-3 py-2 text-xs leading-[17px] font-semibold tracking-[1px] text-white">
+    <article class="pricing-eb-card relative order-1 flex w-full flex-col items-start gap-3 rounded-3xl bg-gradient-to-b from-[#0055E0] via-brand-500 to-brand-600 p-6 text-white shadow-[0_10px_12px_rgba(15,23,42,0.14)] lg:order-2 lg:w-[500px] lg:shrink-0 lg:p-8">
+      <!-- Ribbon -->
+      <div class="pricing-ribbon absolute -top-4 left-1/2 z-10 flex -translate-x-1/2 items-center justify-center rounded-full bg-[#F5B903] px-3 py-1 whitespace-nowrap">
+        <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-slate-900">PALING HEMAT</span>
+      </div>
+      <!-- Badge -->
+      <span class="pricing-badge rounded-full bg-[#F38D4A] px-3 py-2 font-heading text-xs leading-[17px] font-semibold text-slate-900">
         HEMAT 5%
       </span>
-
-      <h3 class="text-h3 font-heading font-semibold text-white">
-        Early Bird
-      </h3>
-
-      <p class="text-h1 font-heading font-bold text-white">
-        {early.harga}
-      </p>
-
-      <p class="text-xs leading-[17px] tracking-[0.3px] text-white">
-        {satuan}
-      </p>
-
-      <p class="text-body-sm tracking-[0.3px] text-white">
-        {early.periode}
-      </p>
-
-      <p class="text-body-sm tracking-[0.3px] text-white">
-        {early.keterangan}
-      </p>
-
-      <div class="min-h-[15px] flex-1 md:min-h-2"></div>
-
+      <!-- Judul -->
+      <h3 class="pricing-judul text-h3 font-heading font-semibold">Early Bird</h3>
+      <!-- Countdown gelap -->
+      <div class="pricing-countdown hide-regular hide-closed flex w-full flex-wrap items-center gap-x-4 gap-y-2" data-countdown="eb">
+        <p class="min-w-[113px] flex-1 font-heading text-2xl leading-[31px] font-semibold whitespace-nowrap">Berakhir dalam</p>
+        <div class="flex items-center gap-4 whitespace-nowrap">
+          <div class="flex items-center justify-center gap-1 rounded-xl border border-white/30 bg-white/16 px-6 py-1">
+            <span class="font-heading text-2xl leading-[31px] font-semibold" data-hari>0</span>
+            <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-white/70">Hari</span>
+          </div>
+          <div class="flex items-center justify-center gap-1 rounded-xl border border-white/30 bg-white/16 px-6 py-1">
+            <span class="font-heading text-2xl leading-[31px] font-semibold" data-jam>0</span>
+            <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-white/70">Jam</span>
+          </div>
+        </div>
+      </div>
+      <!-- Baris harga -->
+      <div class="pricing-harga flex w-full flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-1">
+          <p class="text-h1 font-heading font-bold">{early.harga}</p>
+          <p class="font-heading text-base leading-[normal] font-normal line-through lg:text-[18px]">{regular.harga}</p>
+        </div>
+        <p class="pricing-satuan font-sans text-xs leading-[17px] tracking-[0.3px]">{satuan}</p>
+      </div>
+      <!-- Periode -->
+      <p class="pricing-tanggal text-body-sm tracking-[0.3px]">{early.periode}</p>
+      <!-- Keterangan -->
+      <p class="pricing-keterangan text-body-sm tracking-[0.3px]">{early.keterangan}</p>
+      <!-- Fitur -->
+      <ul class="flex w-full flex-col gap-2">
+        {daftarFitur.map((f) => (
+          <li class="flex items-start gap-2">
+            <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" fill="#16A34A" />
+              <path d="M5 10.25L8.5 13.75L15 6.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <p class="pricing-fitur min-w-0 flex-1 text-body-sm tracking-[0.3px]">{f}</p>
+          </li>
+        ))}
+      </ul>
+      <!-- CTA aktif -->
       <a
         href={tautanDaftar}
         target="_blank"
         rel="noopener noreferrer"
-        class="flex h-12 w-full items-center justify-center rounded-2xl border border-brand-100 bg-brand-50 px-6 text-base font-heading font-semibold text-brand-500 transition hover:bg-white"
+        class="hide-regular hide-closed flex h-12 w-full shrink-0 items-center justify-center rounded-2xl bg-brand-50 px-6 font-heading text-base font-semibold text-slate-900 transition hover:bg-brand-100 active:bg-brand-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
       >
         {labelCta}
       </a>
-
-    </article>
-
-  </div>
-
-
-{catatan && (
-  <div class="mx-auto w-full max-w-[449px]">
-    <p class="flex w-full items-start gap-2 text-left text-body-sm tracking-[0.3px] text-slate-600 md:items-center md:justify-center md:text-center">
-
-      <!-- Dot footnote -->
-      <span
-        class="mt-[6px] block size-2 shrink-0 rounded-full bg-[#94A3B8] md:mt-0"
-        aria-hidden="true"
-      ></span>
-
-      <!-- Teks footnote -->
-      <span class="min-w-0 flex-1 break-words md:flex-none">
-        {catatan}
+      <!-- CTA nonaktif -->
+      <span aria-disabled="true" class="hide-eb flex h-12 w-full shrink-0 cursor-not-allowed items-center justify-center rounded-2xl bg-brand-50 px-6 font-heading text-base font-semibold text-slate-900 opacity-50">
+        {labelCta}
       </span>
-
-    </p>
+      <!-- Catatan kartu -->
+      <p class="pricing-catatan hide-regular hide-closed w-full text-center font-sans text-xs leading-[17px] tracking-[0.3px]">Ayo, buruan daftar sebelum promo Early Bird berakhir!</p>
+      <p class="pricing-catatan hide-eb hide-closed w-full text-center font-sans text-xs leading-[17px] tracking-[0.3px]">Promo Early Bird sudah berakhir, sekarang kamu bisa mendaftar untuk kategori Regular.</p>
+      <p class="pricing-catatan hide-eb hide-regular w-full text-center font-sans text-xs leading-[17px] tracking-[0.3px]">Pendaftaran sudah ditutup.</p>
+    </article>
   </div>
-)}
 
-
+  <!-- Catatan -->
+  {catatan && (
+    <div class="mx-auto w-full max-w-[449px]">
+      <p class="flex w-full items-start gap-2 text-left text-body-sm tracking-[0.3px] text-slate-600 md:items-center md:justify-center md:text-center">
+        <span class="mt-[6px] block size-2 shrink-0 rounded-full bg-[#94A3B8] md:mt-0" aria-hidden="true"></span>
+        <span class="min-w-0 flex-1 break-words md:flex-none">{catatan}</span>
+      </p>
+    </div>
+  )}
 </section>
+
+<style>
+  /* Visibilitas per fase */
+  .phase-eb .hide-eb { display: none; }
+  .phase-regular .hide-regular { display: none; }
+  .phase-closed .hide-closed { display: none; }
+
+  /* Kartu Early Bird saat nonaktif */
+  .phase-regular .pricing-eb-card,
+  .phase-closed .pricing-eb-card {
+    background-image: none;
+    background-color: #f1f5f9;
+  }
+  .phase-regular .pricing-eb-card .pricing-judul,
+  .phase-closed .pricing-eb-card .pricing-judul,
+  .phase-regular .pricing-eb-card .pricing-harga,
+  .phase-closed .pricing-eb-card .pricing-harga,
+  .phase-regular .pricing-eb-card .pricing-satuan,
+  .phase-closed .pricing-eb-card .pricing-satuan,
+  .phase-regular .pricing-eb-card .pricing-tanggal,
+  .phase-closed .pricing-eb-card .pricing-tanggal,
+  .phase-regular .pricing-eb-card .pricing-keterangan,
+  .phase-closed .pricing-eb-card .pricing-keterangan,
+  .phase-regular .pricing-eb-card .pricing-fitur,
+  .phase-closed .pricing-eb-card .pricing-fitur,
+  .phase-regular .pricing-eb-card .pricing-catatan,
+  .phase-closed .pricing-eb-card .pricing-catatan {
+    color: #475569;
+  }
+  .phase-regular .pricing-eb-card .pricing-badge,
+  .phase-closed .pricing-eb-card .pricing-badge,
+  .phase-regular .pricing-eb-card .pricing-ribbon,
+  .phase-closed .pricing-eb-card .pricing-ribbon {
+    background-color: #cbd5e1;
+    color: #475569;
+  }
+
+  /* Kartu Regular saat aktif (Opsi C) */
+  .phase-regular .pricing-regular-card {
+    background-color: #fafafa;
+    border-width: 2px;
+    border-color: #004aad;
+  }
+  .phase-regular .pricing-regular-card .pricing-judul,
+  .phase-regular .pricing-regular-card .pricing-harga,
+  .phase-regular .pricing-regular-card .pricing-fitur {
+    color: #0f172a;
+  }
+  .phase-regular .pricing-regular-card .pricing-chip {
+    background-color: #f1f5f9;
+    color: #334155;
+  }
+</style>
+
+<script is:inline>
+  // Fase harga otomatis + countdown
+  (function () {
+    var roots = document.querySelectorAll('[data-pricing-box]');
+    if (!roots.length) return;
+    var batas = {
+      KESC: { eb: new Date('2026-12-15T23:59:59+07:00'), regular: new Date('2027-01-12T23:59:59+07:00') },
+      KEYSI: { eb: new Date('2026-12-15T23:59:59+07:00'), regular: new Date('2027-01-18T23:59:59+07:00') },
+    };
+    var mulaiRegular = new Date('2026-12-16T00:00:00+07:00');
+    // Kait tes: ?fase=eb|regular|closed memaksa fase (untuk QA)
+    var paksa = new URLSearchParams(location.search).get('fase');
+    function fase(kini, b) {
+      if (kini < mulaiRegular) return 'eb';
+      if (kini <= b.regular) return 'regular';
+      return 'closed';
+    }
+    function sisa(target, kini) {
+      var ms = Math.max(0, target - kini);
+      return { hari: Math.floor(ms / 86400000), jam: Math.floor((ms % 86400000) / 3600000) };
+    }
+    function isi(cd, target, kini) {
+      if (!cd) return;
+      var s = sisa(target, kini);
+      var h = cd.querySelector('[data-hari]');
+      var j = cd.querySelector('[data-jam]');
+      if (h) h.textContent = s.hari;
+      if (j) j.textContent = s.jam;
+    }
+    function terapkan(root) {
+      var b = batas[root.dataset.program] || batas.KESC;
+      var kini = new Date();
+      var f = (paksa === 'eb' || paksa === 'regular' || paksa === 'closed') ? paksa : fase(kini, b);
+      root.classList.remove('phase-eb', 'phase-regular', 'phase-closed');
+      root.classList.add('phase-' + f);
+      isi(root.querySelector('[data-countdown="eb"]'), b.eb, kini);
+      isi(root.querySelector('[data-countdown="regular"]'), b.regular, kini);
+    }
+    function semua() { roots.forEach(terapkan); }
+    semua();
+    setInterval(semua, 30000);
+  })();
+</script>
