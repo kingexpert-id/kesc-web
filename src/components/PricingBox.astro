@@ -6,13 +6,19 @@ interface PriceTier {
   keterangan: string;
 }
 
+// Butir fitur; KEYSI punya sub-daftar kategori juara
+interface FiturItem {
+  teks: string;
+  sub?: string[];
+}
+
 interface Props {
   program: 'KESC' | 'KEYSI';
   tautanDaftar: string;
   regular: PriceTier;
   early: PriceTier;
   catatan?: string;
-  fitur?: string[];
+  fitur?: (string | FiturItem)[];
 }
 
 const { program, tautanDaftar, regular, early, catatan, fitur } = Astro.props;
@@ -92,7 +98,20 @@ const daftarFitur = fitur ?? fiturKesc;
               <circle cx="10" cy="10" r="10" fill="#94A3B8" />
               <path d="M5 10.25L8.5 13.75L15 6.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <p class="pricing-fitur min-w-0 flex-1 text-body-sm tracking-[0.3px]">{f}</p>
+            {typeof f === 'string' ? (
+              <p class="pricing-fitur min-w-0 flex-1 text-body-sm tracking-[0.3px]">{f}</p>
+            ) : (
+              <div class="min-w-0 flex-1">
+                <p class="pricing-fitur text-body-sm tracking-[0.3px]">{f.teks}</p>
+                {f.sub && (
+                  <ul class="list-disc">
+                    {f.sub.map((s) => (
+                      <li class="pricing-fitur ms-[21px] text-body-sm tracking-[0.3px]">{s}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -161,7 +180,20 @@ const daftarFitur = fitur ?? fiturKesc;
               <circle cx="10" cy="10" r="10" fill="#16A34A" />
               <path d="M5 10.25L8.5 13.75L15 6.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <p class="pricing-fitur min-w-0 flex-1 text-body-sm tracking-[0.3px]">{f}</p>
+            {typeof f === 'string' ? (
+              <p class="pricing-fitur min-w-0 flex-1 text-body-sm tracking-[0.3px]">{f}</p>
+            ) : (
+              <div class="min-w-0 flex-1">
+                <p class="pricing-fitur text-body-sm tracking-[0.3px]">{f.teks}</p>
+                {f.sub && (
+                  <ul class="list-disc">
+                    {f.sub.map((s) => (
+                      <li class="pricing-fitur ms-[21px] text-body-sm tracking-[0.3px]">{s}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -189,7 +221,10 @@ const daftarFitur = fitur ?? fiturKesc;
   {catatan && (
     <div class="reveal reveal-fade mx-auto w-full max-w-[449px]" style="--reveal-delay: 0.1s">
       <p class="flex w-full items-start gap-2 text-left text-body-sm tracking-[0.3px] text-slate-600 md:items-center md:justify-center md:text-center">
-        <span class="mt-[6px] block size-2 shrink-0 rounded-full bg-[#94A3B8] md:mt-0" aria-hidden="true"></span>
+        <span class="relative mt-[6px] block size-2 shrink-0 md:mt-0" aria-hidden="true">
+          <span class="absolute inset-0 animate-ping rounded-full bg-success-700 opacity-75 motion-reduce:animate-none"></span>
+          <span class="absolute inset-0 rounded-full bg-success-700"></span>
+        </span>
         <span class="min-w-0 flex-1 break-words md:flex-none">{catatan}</span>
       </p>
     </div>
