@@ -1,0 +1,32 @@
+---
+// Breadcrumb
+interface Props {
+  halaman: string;
+}
+
+const { halaman } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="flex items-center gap-2">
+  <a
+    href="/"
+    class="flex cursor-pointer items-center gap-2 whitespace-nowrap font-sans text-base leading-[26px] font-semibold text-[#FAFAFA] transition duration-150 ease-standard hover:text-yellow-500 active:brightness-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+  >
+    <svg
+      class="size-3 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+      <polyline points="9 22 9 12 15 12 15 22"></polyline>
+    </svg>
+    Beranda
+  </a>
+  <span aria-hidden="true" class="font-heading text-base text-slate-300">/</span>
+  <span aria-current="page" class="whitespace-nowrap font-sans text-base leading-[26px] text-slate-300">{halaman}</span>
+</nav>

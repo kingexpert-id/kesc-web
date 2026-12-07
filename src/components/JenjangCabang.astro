@@ -1,6 +1,12 @@
 ---
 import CardJenjang from './CardJenjang.astro';
 
+// Reveal bisa dimatikan (Beranda memakai komponen ini tanpa reveal)
+interface Props {
+  reveal?: boolean;
+}
+const { reveal = true } = Astro.props;
+
 const jenjang = [
   {
     name: 'SD/MI',
@@ -26,11 +32,22 @@ const jenjang = [
 
 <section class="bg-[#F5F5F5] px-6 py-12 md:px-14 lg:px-[72px] min-[1440px]:px-[100px] lg:py-16">
   <div class="mx-auto flex max-w-[1240px] flex-col items-center gap-8 lg:gap-12">
-    <h2 class="max-w-[1029px] text-center text-h2 font-semibold text-slate-900">
+    <h2
+      class:list={[
+        'max-w-[1029px] text-center text-h2 font-semibold text-slate-900',
+        reveal && 'reveal reveal-fade',
+      ]}
+    >
       Jenjang dan Cabang di Kompetisi Sains KESC
     </h2>
     <div class="grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {jenjang.map((j) => <CardJenjang {...j} />)}
+      {jenjang.map((j, i) => (
+        <CardJenjang
+          {...j}
+          class={reveal ? 'reveal' : undefined}
+          style={reveal ? `--reveal-delay: ${(i * 0.08).toFixed(2)}s` : undefined}
+        />
+      ))}
     </div>
   </div>
 </section>

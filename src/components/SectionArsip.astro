@@ -1,6 +1,5 @@
 ---
-// Section Arsip Dokumen — halaman Pengumuman (Figma 681:2232)
-// Tautan "#" = dokumen belum tersedia; ganti dengan link Google Drive saat sudah ada.
+// Section Arsip Dokumen halaman Pengumuman (Figma 681:2232)
 const daftarSoal = [
   { tahun: "KESC 2026", tautan: "https://forms.fillout.com/t/hmPh11LdZVus" },
   { tahun: "KESC 2025", tautan: "https://forms.fillout.com/t/hmPh11LdZVus" },
@@ -28,11 +27,12 @@ const daftarSK = [
     <div class="grid grid-cols-1 gap-[30px] md:grid-cols-2">
       <!-- Kolom 1: Soal & Pembahasan -->
       <div class="flex flex-col gap-6">
-        <div class="flex w-full items-start gap-4">
+        <div class="reveal reveal-fade flex w-full items-start gap-4">
           <img
             src="/images/pengumuman-soal.png"
             alt="Ilustrasi arsip soal"
-            class="h-16 w-16 shrink-0"
+            class="reveal reveal-pop h-16 w-16 shrink-0"
+            style="--reveal-delay: 0.05s"
             width="64"
             height="64"
             loading="lazy" />
@@ -48,10 +48,11 @@ const daftarSK = [
         </div>
 
         {
-          daftarSoal.map((item) => (
+          daftarSoal.map((item, i) => (
             <a
               href={item.tautan}
-              class="flex h-[72px] w-full items-center justify-between rounded-2xl border border-[#E2E8F0] bg-[#FAFAFA] px-6 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.1)]"
+              class="reveal flex h-[72px] w-full items-center justify-between rounded-2xl border border-[#E2E8F0] bg-[#FAFAFA] px-6 py-3 shadow-[0_1px_3px_rgba(15,23,42,0.1)]"
+              style={`--reveal-delay: ${(8 + i * 8) / 100}s`}
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -85,11 +86,12 @@ const daftarSK = [
 
       <!-- Kolom 2: Ketentuan & SK -->
       <div class="flex flex-col gap-6">
-        <div class="flex w-full items-start gap-4">
+        <div class="reveal reveal-fade flex w-full items-start gap-4" style="--reveal-delay: 0.05s">
           <img
             src="/images/pengumuman-sk.png"
             alt="Ilustrasi surat keputusan"
-            class="h-16 w-16 shrink-0"
+            class="reveal reveal-pop h-16 w-16 shrink-0"
+            style="--reveal-delay: 0.1s"
             width="64"
             height="64"
             loading="lazy" />
@@ -105,8 +107,11 @@ const daftarSK = [
         </div>
 
         {
-          daftarSK.map((grup) => (
-            <details class="group w-full rounded-2xl border border-[#E2E8F0] bg-[#FAFAFA] shadow-[0_1px_1.5px_rgba(15,23,42,0.1)]">
+          daftarSK.map((grup, i) => (
+            <details
+              class="reveal group w-full rounded-2xl border border-[#E2E8F0] bg-[#FAFAFA] shadow-[0_1px_1.5px_rgba(15,23,42,0.1)]"
+              style={`--reveal-delay: ${(13 + i * 8) / 100}s`}
+            >
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6">
                 <span class="font-['Poppins',sans-serif] text-[20px] font-semibold leading-[31px] text-[#0F172A] md:text-[24px]">
                   {grup.tahun}
@@ -164,10 +169,10 @@ const daftarSK = [
     </div>
 
     <!-- Catatan info -->
-    <div class="mt-8 flex w-full items-center gap-4 rounded-2xl bg-[#F0F6FF] p-6">
+    <div class="reveal reveal-fade mt-8 flex w-full items-center gap-4 rounded-2xl border border-brand-300 bg-brand-50 p-6" style="--reveal-delay: 0.1s">
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        class="size-6 shrink-0 text-[#0F172A]"
+        class="size-6 shrink-0 text-brand-500"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -180,7 +185,7 @@ const daftarSK = [
         <path d="M12 16v-4"></path>
         <path d="M12 8h.01"></path>
       </svg>
-      <p class="flex-1 text-base leading-[1.63] text-[#475569]">
+      <p class="flex-1 font-sans text-body-sm text-slate-600">
         Tautan dokumen belum tersedia. Tombol Unduh akan aktif setelah tautan resmi ditambahkan.
       </p>
     </div>

@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import HeroHalaman from '../components/HeroHalaman.astro';
+import HeroFaq from '../components/HeroFaq.astro';
 import BantuanJadwal from '../components/BantuanJadwal.astro';
 
 // Item FAQ — item pertama terbuka secara default (sesuai desain)
@@ -53,16 +53,13 @@ const daftarFaq = [
 
 <BaseLayout title="FAQ | KESC & KEYSI 2027" description="Pertanyaan yang sering diajukan seputar KESC & KEYSI 2027, perbedaan KESC dan KEYSI, jadwal pendaftaran, biaya, dan kontak Admin King Expert.">
   <Navbar />
-  <HeroHalaman
-    judul="Frequently Asked Questions (FAQ)"
-    subjudul="Jawaban untuk pertanyaan seputar program, pendaftaran, dan biaya kompetisi."
-  />
+  <HeroFaq />
 
   <!-- Section FAQ Umum -->
   <section class="bg-[#F5F5F5] px-6 py-16 md:px-[100px]">
     <div class="mx-auto flex w-full max-w-[1240px] flex-col gap-8">
       <h2
-        class="font-['Poppins',sans-serif] text-[24px] font-semibold leading-[1.29] text-[#0F172A] md:text-[32px] md:leading-[1.25]"
+        class="reveal reveal-fade font-['Poppins',sans-serif] text-[24px] font-semibold leading-[1.29] text-[#0F172A] md:text-[32px] md:leading-[1.25]"
       >
         Seputar KESC & KEYSI 2027
       </h2>
@@ -71,7 +68,8 @@ const daftarFaq = [
         {
           daftarFaq.map((item, i) => (
             <details
-              class="group w-full rounded-2xl border border-[#E2E8F0] bg-[#FAFAFA] shadow-[0_1px_1.5px_rgba(15,23,42,0.1)]"
+              class="reveal group w-full rounded-2xl border border-[#E2E8F0] bg-[#FAFAFA] shadow-[0_1px_1.5px_rgba(15,23,42,0.1)]"
+              style={`--reveal-delay: ${(i * 0.05).toFixed(2)}s`}
               open={i === 0}
             >
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6">

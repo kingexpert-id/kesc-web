@@ -25,15 +25,15 @@ const kartu = [
 
 <section class="bg-[#F5F5F5] px-6 py-16 md:px-14 lg:px-[72px] min-[1440px]:px-[100px]">
   <div class="mx-auto flex max-w-[1240px] flex-col items-center gap-10">
-    <header class="flex w-full flex-col items-center gap-3 text-center">
+    <header class="reveal reveal-fade flex w-full flex-col items-center gap-3 text-center">
       <p class="text-body-sm text-[#004AAD]">DARI GAGASAN MENJADI KARYA</p>
       <h2 class="text-h2 font-semibold text-slate-900">Mekanisme KEYSI</h2>
     </header>
     <div class="flex w-full flex-col items-center gap-6 lg:flex-row lg:gap-16">
       <!-- Kartu -->
       <div class="flex w-full flex-col items-start gap-4 lg:min-w-[500px] lg:flex-1">
-        {kartu.map((k) => (
-          <article class="flex w-full min-w-0 items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:gap-5 sm:p-6">
+        {kartu.map((k, i) => (
+          <article class="reveal flex w-full min-w-0 items-start gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:gap-5 sm:p-6" style={`--reveal-delay: ${(i * 0.06).toFixed(2)}s`}>
             <div class="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-slate-200 bg-[#F0F6FF] sm:size-12">
               <span class="block size-6" set:html={k.svg} />
             </div>
@@ -48,7 +48,7 @@ const kartu = [
         ))}
       </div>
       <!-- Ilustrasi -->
-      <div class="relative flex w-full max-w-[340px] items-center justify-center py-8 lg:h-[510px] lg:w-[400px] lg:max-w-none">
+      <div class="reveal relative flex w-full max-w-[340px] items-center justify-center py-8 lg:h-[510px] lg:w-[400px] lg:max-w-none" style="--reveal-delay: 0.18s">
         <span class="absolute size-[300px] rounded-full bg-[#EEEAFE] lg:size-[370px]"></span>
         <img src="/images/mekanisme-scientist.png" alt="Ilustrasi ilmuwan" width="680" height="1020" loading="lazy" class="relative w-full max-w-[340px] object-contain" />
       </div>

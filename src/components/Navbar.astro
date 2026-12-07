@@ -1,24 +1,40 @@
 ---
-// Navbar — DS 6.7a + Handoff 1/3/8
-// Desktop ≥1200 (lg): menu + dropdown klik · Tablet 768–1199 (md): drawer parsial 380px · Mobile <768: drawer full-screen
+// Navbar — Desktop ≥1200, Tablet 768–1199, Mobile <768
 interface Props {
   active?: string;
 }
 const { active = '' } = Astro.props;
 
+// Menu aktif
+const dariUrl: Record<string, string> = {
+  '/': 'Beranda',
+  '/jadwal': 'Jadwal',
+  '/pengumuman': 'Pengumuman',
+  '/faq': 'FAQ',
+  '/kesc': 'Program Kami',
+  '/keysi': 'Program Kami',
+};
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const halamanAktif = active || dariUrl[path] || '';
+
 const linkBase =
-  'flex h-10 items-center rounded-full px-4 font-heading text-base font-semibold text-slate-900 transition-colors duration-150 hover:text-brand-500';
+  'relative flex h-10 items-center rounded-full px-4 font-heading text-base font-semibold leading-4 text-slate-900 transition-colors duration-150 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2';
 
 const drawerLinkBase =
-  'flex items-center rounded-lg px-4 py-3 font-heading text-base font-semibold text-slate-900 transition-colors duration-150 hover:bg-slate-100';
+  'flex items-center rounded-lg px-4 py-2.5 font-heading text-base font-semibold leading-6 text-slate-900 transition-colors duration-150 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2';
+
+const subLinkBase =
+  'flex items-center justify-between rounded-lg py-2.5 pl-8 pr-4 font-sans text-base leading-[26px] text-slate-900 transition-colors duration-150 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 md:rounded-md md:bg-slate-50 md:px-4 md:py-2 md:font-heading md:text-[15px] md:font-medium md:leading-6';
 ---
 
 <header class="fixed inset-x-0 top-5 z-40 px-4 lg:px-8">
   <nav
-    class="mx-auto flex h-16 max-w-[1240px] items-center justify-between rounded-full border border-brand-200 bg-surface-card px-4 shadow-md lg:h-[72px] lg:px-8"
+    id="nav-bar"
+    data-scrolled="false"
+    class="mx-auto flex h-16 max-w-[1240px] items-center justify-between rounded-full border border-brand-200 bg-surface-card px-4 drop-shadow-[0_4px_3px_rgba(15,23,42,0.10)] data-[scrolled=true]:bg-[rgba(250,250,250,0.85)] data-[scrolled=true]:shadow-md data-[scrolled=true]:drop-shadow-none data-[scrolled=true]:backdrop-blur-[6px] md:px-3 lg:h-[72px] lg:px-8"
   >
-    <!-- Brand (semua device) -->
-    <a href="/" class="flex shrink-0 items-center gap-2">
+    <!-- Brand -->
+    <a href="/" class="flex shrink-0 items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-full">
       <img
         src="/images/logo-kesc.png"
         alt="Logo King Expert Science Competition"
@@ -26,53 +42,65 @@ const drawerLinkBase =
         height="48"
         class="h-12 w-12"
       />
-      <span class="flex flex-col">
+      <span class="flex flex-col whitespace-nowrap">
         <span class="font-heading text-sm font-semibold leading-[21px] text-brand-700">King Expert</span>
-        <span class="font-sans text-xs leading-[17px] text-slate-600">Science Competition</span>
+        <span class="font-sans text-xs leading-[17px] tracking-[0.3px] text-slate-600">Science Competition</span>
       </span>
     </a>
 
-    <!-- ═══ MENU DESKTOP (≥ 1200px) ═══ -->
-    <ul class="hidden items-center gap-8 lg:flex">
+    <!-- Menu desktop -->
+    <ul id="nav-menu-desktop" class="relative hidden items-center gap-8 lg:flex">
+      <li id="nav-pill-item" aria-hidden="true" class="pointer-events-none absolute left-0 top-0 h-full rounded-full bg-brand-50 opacity-0"></li>
       <li>
-        <a href="/" class:list={[linkBase, active === 'Beranda' && 'bg-brand-50']}>Beranda</a>
+        <a href="/" class:list={[linkBase, halamanAktif === 'Beranda' && 'bg-brand-50']}>Beranda</a>
       </li>
       <li class="relative" id="nav-program-wrap">
-        <button id="nav-program-desktop" class:list={[linkBase, 'gap-2']} aria-expanded="false" aria-haspopup="true">
+        <button
+          id="nav-program-desktop"
+          class:list={[linkBase, 'gap-2', 'cursor-pointer', halamanAktif === 'Program Kami' && 'bg-brand-50']}
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
           Program kami
           <svg
-            id="nav-program-icon-desktop"
-            class="h-4 w-4 transition-transform duration-150"
+            class="h-4 w-4"
             viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
           ><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <div
           id="nav-program-desktop-panel"
-          class="invisible absolute left-0 top-full pt-2 opacity-0 transition-opacity duration-150"
+          class="invisible absolute left-0 top-full pt-1.5 opacity-0 transition-opacity duration-150"
         >
-          <div class="w-52 rounded-xl border border-slate-200 bg-surface-card p-2 shadow-lg">
-            <a href="/kesc" class="block rounded-lg px-3 py-2 font-sans text-base leading-[26px] text-slate-900 transition-colors hover:bg-slate-100">KESC</a>
-            <a href="/keysi" class="block rounded-lg px-3 py-2 font-sans text-base leading-[26px] text-slate-900 transition-colors hover:bg-slate-100">KEYSI</a>
+          <div class="w-[200px] rounded-xl border border-slate-200 bg-surface-card p-2 drop-shadow-[0_10px_12px_rgba(15,23,42,0.14)]">
+            <a href="/kesc" class="flex items-center justify-between rounded-lg px-3 py-2 font-sans text-base leading-[26px] text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+              KESC
+              <svg class="h-5 w-5 shrink-0 text-slate-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 15 12.5 10 7.5 5"/></svg>
+            </a>
+            <a href="/keysi" class="flex items-center justify-between rounded-lg px-3 py-2 font-sans text-base leading-[26px] text-slate-900 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+              KEYSI
+              <svg class="h-5 w-5 shrink-0 text-slate-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 15 12.5 10 7.5 5"/></svg>
+            </a>
           </div>
         </div>
       </li>
-      <li><a href="/jadwal" class:list={[linkBase, active === 'Jadwal' && 'bg-brand-50']}>Jadwal</a></li>
-      <li><a href="/pengumuman" class:list={[linkBase, active === 'Pengumuman' && 'bg-brand-50']}>Pengumuman</a></li>
-      <li><a href="/faq" class:list={[linkBase, active === 'FAQ' && 'bg-brand-50']}>FAQ</a></li>
+      <li><a href="/jadwal" class:list={[linkBase, halamanAktif === 'Jadwal' && 'bg-brand-50']}>Jadwal</a></li>
+      <li><a href="/pengumuman" class:list={[linkBase, halamanAktif === 'Pengumuman' && 'bg-brand-50']}>Pengumuman</a></li>
+      <li><a href="/faq" class:list={[linkBase, halamanAktif === 'FAQ' && 'bg-brand-50']}>FAQ</a></li>
     </ul>
 
+    <!-- CTA desktop -->
     <div class="hidden lg:block">
       <a
         href="https://forms.fillout.com/t/9w7zjLbFLAus"
-        class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-500 px-6 font-heading text-base font-semibold leading-4 text-[#FAFAFA] transition-colors duration-150 hover:bg-brand-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+        class="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-brand-500 px-6 font-heading text-base font-semibold leading-4 text-[#FAFAFA] transition duration-150 hover:bg-brand-600 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
       >Daftar Sekarang</a>
     </div>
 
-    <!-- ═══ HAMBURGER (mobile + tablet, < 1200px) ═══ -->
+    <!-- Hamburger -->
     <button
       id="nav-open"
-      class="flex h-10 w-10 items-center justify-center text-slate-900 lg:hidden"
+      class="flex h-11 w-11 cursor-pointer items-center justify-center text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 lg:hidden"
       aria-label="Buka menu"
       aria-controls="nav-drawer"
     >
@@ -81,74 +109,98 @@ const drawerLinkBase =
   </nav>
 </header>
 
-<!-- ═══ DRAWER (mobile full-screen · tablet 380px parsial) -->
+<!-- Drawer -->
 <div id="nav-drawer" class="fixed inset-0 z-50 invisible lg:hidden" aria-hidden="true">
-  <div id="nav-backdrop" class="absolute inset-0 bg-slate-900/40 opacity-0 transition-opacity duration-[250ms]"></div>
+  <div id="nav-backdrop" class="absolute inset-0 hidden bg-[rgba(15,23,42,0.45)] opacity-0 transition-opacity duration-[250ms] md:block"></div>
 
   <div
     id="nav-panel"
-    class="absolute inset-y-0 left-0 flex w-full flex-col bg-surface-card shadow-lg transition-transform duration-[250ms] ease-standard -translate-x-full md:w-[380px]"
+    class="absolute inset-y-0 left-0 flex w-full flex-col bg-surface-card shadow-[0_10px_12px_rgba(15,23,42,0.14)] transition-transform duration-[250ms] ease-standard -translate-x-full md:w-[380px] md:bg-white md:shadow-[8px_0_24px_rgba(15,23,42,0.18)]"
   >
     <!-- Header drawer -->
     <div class="flex h-16 shrink-0 items-center justify-between px-4">
-      <a href="/" class="flex items-center gap-2">
+      <a href="/" class="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 rounded-full">
         <img
           src="/images/logo-kesc.png"
           alt="Logo King Expert Science Competition"
           width="48"
           height="48"
-          class="h-10 w-10"
+          class="h-12 w-12"
         />
-        <span class="flex flex-col">
+        <span class="flex flex-col whitespace-nowrap">
           <span class="font-heading text-sm font-semibold leading-[21px] text-brand-700">King Expert</span>
-          <span class="font-sans text-xs leading-[17px] text-slate-600">Science Competition</span>
+          <span class="font-sans text-xs leading-[17px] tracking-[0.3px] text-slate-600">Science Competition</span>
         </span>
       </a>
-      <button id="nav-close" class="flex h-10 w-10 items-center justify-center text-slate-900" aria-label="Tutup menu">
+      <button id="nav-close" class="flex h-11 w-11 cursor-pointer items-center justify-center text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" aria-label="Tutup menu">
         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
+    <div class="h-px shrink-0 bg-slate-200"></div>
 
     <!-- Menu drawer -->
-    <nav class="flex flex-col gap-1 overflow-y-auto p-4">
-      <a href="/" class:list={[drawerLinkBase, active === 'Beranda' && 'bg-brand-50']}>Beranda</a>
+    <nav class="flex flex-col gap-1 overflow-y-auto p-4 md:pb-6">
+      <a href="/" class:list={[drawerLinkBase, halamanAktif === 'Beranda' && 'bg-brand-50']}>Beranda</a>
 
       <button
         id="nav-program"
-        class="flex items-center justify-between rounded-lg px-4 py-3 font-heading text-base font-semibold text-slate-900 transition-colors duration-150 hover:bg-slate-100"
+        class="flex w-full cursor-pointer items-center gap-2 rounded-lg px-4 py-2.5 font-heading text-base font-semibold leading-6 text-slate-900 transition-colors duration-150 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 md:justify-between"
         aria-expanded="false"
       >
         Program kami
         <svg
           id="nav-program-icon"
-          class="h-4 w-4 transition-transform duration-[250ms]"
+          class="h-4 w-4 shrink-0 transition-transform duration-[250ms] md:h-5 md:w-5"
           viewBox="0 0 24 24" fill="none" stroke="currentColor"
           stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
         ><path d="m6 9 6 6 6-6"/></svg>
       </button>
-      <div id="nav-program-panel" class="hidden px-4 pt-1">
-        <a href="/kesc" class="mb-2 block rounded-lg bg-slate-100 px-4 py-2.5 font-sans text-base leading-[26px] text-slate-900 transition-colors hover:bg-slate-200">KESC</a>
-        <a href="/keysi" class="block rounded-lg bg-slate-100 px-4 py-2.5 font-sans text-base leading-[26px] text-slate-900 transition-colors hover:bg-slate-200">KEYSI</a>
+      <div id="nav-program-panel" class="hidden flex-col md:gap-0.5 md:py-0.5 md:pl-11 md:pr-4">
+        <a href="/kesc" class={subLinkBase}>
+          KESC
+          <svg class="h-5 w-5 shrink-0 text-slate-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 15 12.5 10 7.5 5"/></svg>
+        </a>
+        <a href="/keysi" class={subLinkBase}>
+          KEYSI
+          <svg class="h-5 w-5 shrink-0 text-slate-600" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 15 12.5 10 7.5 5"/></svg>
+        </a>
       </div>
 
-      <a href="/jadwal" class:list={[drawerLinkBase, active === 'Jadwal' && 'bg-brand-50']}>Jadwal</a>
-      <a href="/pengumuman" class:list={[drawerLinkBase, active === 'Pengumuman' && 'bg-brand-50']}>Pengumuman</a>
-      <a href="/faq" class:list={[drawerLinkBase, active === 'FAQ' && 'bg-brand-50']}>FAQ</a>
-    </nav>
+      <a href="/jadwal" class:list={[drawerLinkBase, halamanAktif === 'Jadwal' && 'bg-brand-50']}>Jadwal</a>
+      <a href="/pengumuman" class:list={[drawerLinkBase, halamanAktif === 'Pengumuman' && 'bg-brand-50']}>Pengumuman</a>
+      <a href="/faq" class:list={[drawerLinkBase, halamanAktif === 'FAQ' && 'bg-brand-50']}>FAQ</a>
 
-    <!-- CTA drawer -->
-    <div class="shrink-0 px-4 pb-4">
-      <div class="mb-4 border-t border-slate-200"></div>
-      <a
-        href="https://forms.fillout.com/t/9w7zjLbFLAus"
-        class="flex h-12 w-full items-center justify-center rounded-full bg-brand-500 font-heading text-base font-semibold leading-4 text-[#FAFAFA] transition-colors duration-150 hover:bg-brand-600"
-      >Daftar Sekarang</a>
-    </div>
+      <!-- Divider -->
+      <div class="py-2 md:py-0"><div class="h-px bg-slate-200"></div></div>
+
+      <!-- CTA drawer -->
+      <div class="md:pt-2">
+        <a
+          href="https://forms.fillout.com/t/9w7zjLbFLAus"
+          class="flex h-12 w-full items-center justify-center rounded-full bg-brand-500 px-6 font-heading text-base font-semibold leading-4 text-[#FAFAFA] transition duration-150 hover:bg-brand-600 active:scale-[0.98]"
+        >Daftar Sekarang</a>
+      </div>
+    </nav>
   </div>
 </div>
 
+<style>
+  #nav-pill-item {
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, opacity 0.2s ease;
+    will-change: transform;
+  }
+  .nav-pill-instant {
+    transition: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #nav-pill-item {
+      transition: none;
+    }
+  }
+</style>
+
 <script>
-  // ── Drawer (mobile + tablet) ──
+  // Drawer
   const drawer = document.getElementById('nav-drawer');
   const panel = document.getElementById('nav-panel');
   const backdrop = document.getElementById('nav-backdrop');
@@ -160,14 +212,14 @@ const drawerLinkBase =
     drawer?.setAttribute('aria-hidden', String(!open));
     backdrop?.classList.toggle('opacity-0', !open);
     panel?.classList.toggle('-translate-x-full', !open);
-    document.body.classList.toggle('overflow-hidden', open); // scroll lock (Handoff §8)
+    document.body.classList.toggle('overflow-hidden', open);
   };
 
   openBtn?.addEventListener('click', () => setDrawer(true));
   closeBtn?.addEventListener('click', () => setDrawer(false));
   backdrop?.addEventListener('click', () => setDrawer(false));
 
-  // ── Accordion "Program kami" di drawer ──
+  // Accordion di drawer
   const programBtn = document.getElementById('nav-program');
   const programPanel = document.getElementById('nav-program-panel');
   const programIcon = document.getElementById('nav-program-icon');
@@ -179,17 +231,15 @@ const drawerLinkBase =
     programIcon?.classList.toggle('rotate-180', !expanded);
   });
 
-  // ── Dropdown desktop: KLIK buka, klik luar tutup (Handoff §3) ──
+  // Dropdown desktop
   const programWrap = document.getElementById('nav-program-wrap');
   const programDesktopBtn = document.getElementById('nav-program-desktop');
   const programDesktopPanel = document.getElementById('nav-program-desktop-panel');
-  const programDesktopIcon = document.getElementById('nav-program-icon-desktop');
 
   const setDropdown = (open: boolean) => {
     programDesktopBtn?.setAttribute('aria-expanded', String(open));
     programDesktopPanel?.classList.toggle('invisible', !open);
     programDesktopPanel?.classList.toggle('opacity-0', !open);
-    programDesktopIcon?.classList.toggle('rotate-180', open);
   };
 
   programDesktopBtn?.addEventListener('click', () => {
@@ -207,4 +257,108 @@ const drawerLinkBase =
       setDrawer(false);
     }
   });
+
+  // Pill jeli
+  const menuDesktop = document.getElementById('nav-menu-desktop');
+  const pill = document.getElementById('nav-pill-item');
+  const pillLinks = Array.from(menuDesktop?.querySelectorAll('a, button') ?? []).filter(
+    (el) => !el.closest('#nav-program-desktop-panel'),
+  ) as HTMLElement[];
+  const pillActive = pillLinks.find((el) => el.classList.contains('bg-brand-50')) ?? null;
+  const pillKey = (el: HTMLElement) => el.getAttribute('href') ?? 'program';
+  const kurangiGerak = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pillMode: 'sembunyi' | 'hover' | 'pindah' = 'sembunyi';
+  let pillSaatIni: HTMLElement | null = null;
+
+  const placePill = (el: HTMLElement | null, warna: 'aktif' | 'hover', instant = false) => {
+    if (!pill || !menuDesktop || !el) return;
+    const menuRect = menuDesktop.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    if (instant) pill.classList.add('nav-pill-instant');
+    pill.style.width = `${r.width}px`;
+    pill.style.transform = `translateX(${r.left - menuRect.left}px)`;
+    pill.classList.toggle('bg-brand-50', warna === 'aktif');
+    pill.classList.toggle('bg-slate-100', warna === 'hover');
+    if (instant) {
+      void pill.offsetWidth;
+      pill.classList.remove('nav-pill-instant');
+    }
+    pillSaatIni = el;
+  };
+
+  const sembunyikanPill = () => {
+    pillMode = 'sembunyi';
+    pill?.classList.add('opacity-0');
+  };
+
+  const bacaSebelumnya = () => {
+    try {
+      return sessionStorage.getItem('kesc-nav-sebelumnya');
+    } catch {
+      return null;
+    }
+  };
+
+  if (pill && pillActive) {
+    pillLinks.forEach((el) => el.classList.remove('hover:bg-slate-100'));
+    const sebelumnya = pillLinks.find((el) => pillKey(el) === bacaSebelumnya()) ?? null;
+    try {
+      sessionStorage.setItem('kesc-nav-sebelumnya', pillKey(pillActive));
+    } catch {
+      /* abaikan */
+    }
+    if (sebelumnya && sebelumnya !== pillActive && !kurangiGerak) {
+      pillMode = 'pindah';
+      placePill(sebelumnya, 'aktif', true);
+      pill.classList.remove('opacity-0');
+      requestAnimationFrame(() => placePill(pillActive, 'aktif'));
+      window.setTimeout(() => {
+        if (pillMode === 'pindah') sembunyikanPill();
+      }, 500);
+    }
+    pillLinks.forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        if (el === pillActive) {
+          sembunyikanPill();
+          return;
+        }
+        pillMode = 'hover';
+        pill.classList.remove('opacity-0');
+        placePill(el, 'hover');
+      });
+      el.addEventListener('focus', () => {
+        if (el === pillActive) {
+          sembunyikanPill();
+          return;
+        }
+        pillMode = 'hover';
+        pill.classList.remove('opacity-0');
+        placePill(el, 'hover');
+      });
+    });
+    menuDesktop?.addEventListener('mouseleave', () => sembunyikanPill());
+    menuDesktop?.addEventListener('focusout', (e) => {
+      if (!menuDesktop.contains(e.relatedTarget as Node)) sembunyikanPill();
+    });
+    let pillTimer: number | undefined;
+    window.addEventListener('resize', () => {
+      window.clearTimeout(pillTimer);
+      pillTimer = window.setTimeout(() => {
+        if (pillMode !== 'hover' || !pillSaatIni) return;
+        placePill(pillSaatIni, 'hover', true);
+      }, 120);
+    });
+    document.fonts?.ready.then(() => {
+      if (pillMode !== 'hover' || !pillSaatIni) return;
+      placePill(pillSaatIni, 'hover', true);
+    });
+  }
+
+  // Scrolled
+  const bar = document.getElementById('nav-bar');
+  const onScroll = () => {
+    bar?.setAttribute('data-scrolled', String(window.scrollY > 8));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 </script>

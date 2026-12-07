@@ -6,7 +6,7 @@ const tautanDaftar = 'https://forms.fillout.com/t/9w7zjLbFLAus'; // TODO: konfir
 
 const ikonMonitor = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#004AAD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>`;
 
-const ikonInfo = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5053A2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`;
+const ikonInfo = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#004AAD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`;
 
 const wilayah = [
   {
@@ -34,7 +34,7 @@ const wilayah = [
   <div class="mx-auto flex max-w-[1240px] flex-col gap-10 lg:flex-row lg:gap-12 xl:gap-16">
 
     <!-- Intro -->
-    <div class="w-full shrink-0 lg:w-[280px] xl:w-[300px]">
+    <div class="reveal reveal-fade w-full shrink-0 lg:w-[280px] xl:w-[300px]">
       <h2 class="text-[30px] font-bold leading-tight text-[#0F172A] sm:text-[34px] sm:leading-[43px]">
         Mekanisme Ujian
       </h2>
@@ -55,7 +55,7 @@ const wilayah = [
       ></div>
 
       <!-- Tahap 1: Pelaksanaan -->
-      <div class="relative pl-8">
+      <div class="reveal relative pl-8">
 
         <!-- Timeline marker -->
         <span
@@ -118,7 +118,7 @@ const wilayah = [
       </div>
 
       <!-- Tahap 2: Regional -->
-      <div class="relative pl-8">
+      <div class="reveal relative pl-8" style="--reveal-delay: 0.1s">
 
         <!-- Timeline marker -->
         <span
@@ -167,7 +167,7 @@ const wilayah = [
       </div>
 
       <!-- Tahap 3: Nasional -->
-      <div class="relative pl-8">
+      <div class="reveal relative pl-8" style="--reveal-delay: 0.2s">
 
         <!-- Timeline marker -->
         <span
@@ -209,15 +209,15 @@ const wilayah = [
         </p>
 
         <!-- Catatan penilaian -->
-        <div class="mt-4 flex items-start gap-3.5 rounded-xl border border-[#E1DCF5] bg-[#F8F7FC] p-4 sm:p-5">
+        <div class="mt-4 flex items-center gap-4 rounded-2xl border border-brand-300 bg-brand-50 p-6">
 
           <span
-            class="mt-0.5 shrink-0"
+            class="shrink-0"
             set:html={ikonInfo}
           />
 
-          <p class="text-sm leading-[23px] text-[#475569]">
-            <b class="text-[#0F172A]">Catatan penilaian</b>. Sistem babak penilaian untuk Nasional
+          <p class="flex-1 font-sans text-body-sm text-slate-600">
+            Catatan penilaian. Sistem babak penilaian untuk Nasional
             akan disesuaikan dengan banyaknya jumlah peserta di KESC 2027.
           </p>
 

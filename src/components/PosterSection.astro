@@ -62,7 +62,7 @@ const sorotan = [
 <section class="bg-[#F5F5F5] px-6 py-14 md:px-14 lg:px-[72px] min-[1440px]:px-[100px]">
   <div class="mx-auto flex max-w-[1240px] flex-col items-center gap-12 lg:flex-row lg:justify-center lg:gap-16">
     <!-- Poster -->
-    <div class="relative w-full max-w-[420px] shrink-0">
+    <div class="reveal relative w-full max-w-[420px] shrink-0">
       <div class="absolute inset-0 -rotate-[4deg] rounded-[28px] bg-[#F5B903]"></div>
       <img
         src={gambarPoster}
@@ -73,20 +73,20 @@ const sorotan = [
         decoding="async"
       class="relative aspect-[4/5] w-full rounded-2xl border border-slate-200 object-contain shadow-[0_4px_6px_rgba(15,23,42,0.10)]"
       />
-      <span class="absolute top-4 left-4 rounded-full bg-[#F5B903] px-3.5 py-1.5 text-xs leading-[17px] font-semibold text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.10)]">
+      <span class="reveal reveal-pop absolute top-4 left-4 rounded-full bg-[#F5B903] px-3.5 py-1.5 text-xs leading-[17px] font-semibold text-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.10)]" style="--reveal-delay: 0.1s">
         {badge}
       </span>
     </div>
     <!-- Konten -->
-    <div class="flex w-full flex-col items-start gap-7">
+    <div class="reveal reveal-fade flex w-full flex-col items-start gap-7" style="--reveal-delay: 0.05s">
       <div class="flex w-full flex-col items-start gap-3">
         <p class="text-xs leading-[17px] font-semibold tracking-[1px] text-[#004AAD]">{overline}</p>
         <h2 class="text-h2 font-semibold text-slate-900">{judul}</h2>
         <p class="text-body-lg text-slate-600">{intro}</p>
       </div>
       <div class="flex w-full flex-col items-start gap-3.5">
-        {sorotan.map((s) => (
-          <div class="flex w-full items-start gap-3">
+        {sorotan.map((s, i) => (
+          <div class="reveal flex w-full items-start gap-3" style={`--reveal-delay: ${(0.1 + i * 0.08).toFixed(2)}s`}>
             <span class="flex size-10 shrink-0 items-center justify-center rounded-[20px] bg-brand-50">
               <span class="block size-5" set:html={s.svg} />
             </span>

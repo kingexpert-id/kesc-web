@@ -55,13 +55,13 @@ const faq = [
 ---
 
 <section class="bg-[#F5F5F5] px-6 py-16 md:px-14 min-[1440px]:px-[100px]">
-  <h2 class="mx-auto max-w-[1000px] text-center text-h2 font-semibold text-[#0F172A]">
+  <h2 class="reveal reveal-fade mx-auto max-w-[1000px] text-center text-h2 font-semibold text-[#0F172A]">
     Frequently Asked Questions (FAQ) KESC 2027
   </h2>
   <div class="mx-auto mt-8 flex max-w-[817px] flex-col gap-4">
     {
       faq.map((f, i) => (
-        <details class="group rounded-xl border border-[#E2E8F0] bg-[#FAFAFA]" open={i === 0 ? true : undefined}>
+        <details class="reveal group rounded-xl border border-[#E2E8F0] bg-[#FAFAFA]" style={`--reveal-delay: ${Math.min(i * 0.04, 0.4).toFixed(2)}s`} open={i === 0 ? true : undefined}>
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 [&::-webkit-details-marker]:hidden">
             <span class="text-base font-semibold text-[#0F172A]">{f.t}</span>
             <span class="shrink-0 text-[#475569] transition-transform group-open:rotate-180" set:html={chevron} />
