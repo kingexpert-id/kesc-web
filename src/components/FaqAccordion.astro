@@ -3,11 +3,12 @@ interface Props {
   pertanyaan: string;
   jawaban: string; // boleh berisi <ul>...<li>...</ul>
   terbuka?: boolean;
+  style?: string;
 }
-const { pertanyaan, jawaban, terbuka = false } = Astro.props;
+const { pertanyaan, jawaban, terbuka = false, style } = Astro.props;
 ---
 
-<details class="group rounded-xl border border-slate-200 bg-[#FAFAFA]" open={terbuka}>
+<details class="reveal group rounded-xl border border-slate-200 bg-[#FAFAFA]" open={terbuka} style={style}>
   <summary class="flex cursor-pointer list-none items-center gap-4 p-6 group-open:pb-4">
     <span class="flex-1 text-left text-base leading-[26px] font-semibold text-slate-900">
       {pertanyaan}

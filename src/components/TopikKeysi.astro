@@ -18,11 +18,11 @@ const topik = [
 
 <section class="bg-[#F5F5F5] px-6 py-16 md:px-14 lg:px-[72px] min-[1440px]:px-[100px]">
   <div class="mx-auto flex max-w-[1240px] flex-col items-center gap-8">
-    <h2 class="text-center text-h2 font-semibold text-slate-900">
+    <h2 class="reveal reveal-fade text-center text-h2 font-semibold text-slate-900">
       Topik King Expert Young Science Ideation 2027
     </h2>
     <div class="grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-[30px]">
-      {topik.map((t) => <CardTopik {...t} />)}
+      {topik.map((t, i) => <CardTopik {...t} style={`--reveal-delay: ${((i % 3) * 0.08).toFixed(2)}s`} />)}
     </div>
   </div>
 </section>

@@ -18,7 +18,7 @@ const ikonCentang = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"
 
   <div class="mx-auto flex max-w-[1030px] flex-col gap-8">
     <!-- Header -->
-    <div class="flex flex-col items-center gap-3 text-center">
+    <div class="reveal reveal-fade flex flex-col items-center gap-3 text-center">
       <p class="text-sm tracking-[0.4px] text-[#FAFAFA]/80">MANFAAT & PENGALAMAN</p>
       <h2 class="text-[34px] font-bold leading-[43px] text-[#FAFAFA]">
         Banyak Keuntungan dengan Mendaftar di KESC
@@ -26,7 +26,7 @@ const ikonCentang = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"
     </div>
 
     <!-- 01 Medali -->
-    <div class="flex flex-col items-start gap-6 rounded-2xl bg-white/10 p-6 md:flex-row md:items-center">
+    <div class="reveal flex flex-col items-start gap-6 rounded-2xl bg-white/10 p-6 md:flex-row md:items-center" style="--reveal-delay: 0.08s">
       <img
         src="/images/keuntungan-medali-plakat.png"
         alt="Ilustrasi medali KESC"
@@ -52,14 +52,14 @@ const ikonCentang = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none"
 
     <!-- 02 & 03 -->
     <div class="grid gap-[30px] md:grid-cols-[345fr_655fr]">
-      <div class="flex flex-col gap-4 rounded-xl border border-[#E4E4EF] bg-[#EEEAFE] p-6">
+      <div class="reveal flex flex-col gap-4 rounded-xl border border-[#E4E4EF] bg-[#EEEAFE] p-6" style="--reveal-delay: 0.16s">
         <span class="flex size-12 items-center justify-center rounded-lg bg-white" set:html={ikonSertifikat} />
         <h3 class="text-h3 font-semibold text-[#0F172A]">E-Sertifikat</h3>
         <p class="text-body text-[#475569]">
           Dapatkan e-sertifikat untuk semua peserta yang berpartisipasi hingga juara.
         </p>
       </div>
-      <div class="flex flex-col gap-4 rounded-xl border border-[#E4E4EF] bg-[#EEEAFE] p-6">
+      <div class="reveal flex flex-col gap-4 rounded-xl border border-[#E4E4EF] bg-[#EEEAFE] p-6" style="--reveal-delay: 0.24s">
         <div class="flex items-center gap-4">
           <span class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-white" set:html={ikonKurasi} />
           <h3 class="text-h3 font-semibold text-[#0F172A]">Kurasi</h3>

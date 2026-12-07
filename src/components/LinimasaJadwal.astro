@@ -186,7 +186,7 @@ const deskripsiJumlah = {
 
     <!-- Toolbar -->
     <div
-      class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
+      class="reveal reveal-fade flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
     >
       <div class="flex flex-col gap-2">
         <p class="font-['Poppins'] text-sm font-semibold leading-[1.45] text-[#004AAD]">
@@ -231,7 +231,7 @@ const deskripsiJumlah = {
     </div>
 
     <!-- Rentang tanggal dan jumlah kegiatan -->
-    <div class="mt-8 flex flex-col gap-1 text-sm md:flex-row md:flex-wrap md:items-center md:gap-3">
+    <div class="reveal reveal-fade mt-8 flex flex-col gap-1 text-sm md:flex-row md:flex-wrap md:items-center md:gap-3" style="--reveal-delay: 0.05s">
       <p class="font-['Poppins'] font-semibold leading-[1.45] text-[#1E2B65]">
         06 Nov 2026 – 24 Jan 2027
       </p>
@@ -258,7 +258,7 @@ const deskripsiJumlah = {
             data-month={bulan}
           >
             <!-- Month heading -->
-            <div class="mb-6 flex items-center gap-6 pt-2">
+            <div class="reveal reveal-fade mb-6 flex items-center gap-6 pt-2">
               <h3 class="shrink-0 bg-[#F5F5F5] pr-4 font-['Poppins'] text-xl font-semibold leading-[1.45] text-[#0F172A] md:text-[22px]">
                 {bulan}
               </h3>
@@ -268,10 +268,11 @@ const deskripsiJumlah = {
 
             <!-- Activities -->
             <div class="timeline-events relative">
-              {kegiatanBulan.map((item) => (
+              {kegiatanBulan.map((item, indeks) => (
                 <article
-                  class="timeline-event relative grid grid-cols-[64px_minmax(0,1fr)] items-start gap-4 pb-6 md:grid-cols-[88px_80px_minmax(0,1fr)] md:gap-5 md:pb-10 lg:grid-cols-[112px_96px_minmax(0,1fr)] lg:gap-8"
+                  class="reveal timeline-event relative grid grid-cols-[64px_minmax(0,1fr)] items-start gap-4 pb-6 md:grid-cols-[88px_80px_minmax(0,1fr)] md:gap-5 md:pb-10 lg:grid-cols-[112px_96px_minmax(0,1fr)] lg:gap-8"
                   data-program={item.program}
+                  style={`--reveal-delay: ${Math.min(indeks * 0.05, 0.2)}s`}
                 >
                   <!-- Date: mobile -->
                   <div class="col-start-2 row-start-1 flex flex-wrap items-center gap-2 pt-1 md:hidden">
@@ -346,7 +347,7 @@ const deskripsiJumlah = {
     </div>
 
     <!-- Footnote -->
-    <div class="mt-2 flex items-center gap-4 rounded-2xl bg-[#F0F6FF] p-6">
+    <div class="reveal reveal-fade mt-2 flex items-center gap-4 rounded-2xl bg-[#F0F6FF] p-6">
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="24"

@@ -5,12 +5,14 @@ interface Props {
   avatarAlt?: string;
   subjects: string[];
   class?: string;
+  style?: string;
 }
-const { name, avatar, avatarAlt = '', subjects, class: className } = Astro.props;
+const { name, avatar, avatarAlt = '', subjects, class: className, style } = Astro.props;
 const jumlahCabang = subjects.length;
 ---
 
 <article
+  style={style}
   class:list={[
     'group w-full min-w-0 overflow-clip rounded-2xl border border-slate-200 bg-[#FAFAFA] transition-all duration-150 ease-standard hover:border-brand-500 hover:shadow-[0_10px_24px_rgba(15,23,42,0.14)]',
     className,
