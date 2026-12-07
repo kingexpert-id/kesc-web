@@ -3,6 +3,7 @@
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import Reveal from '../components/Reveal.astro';
 
 interface Props {
   title: string;
@@ -81,9 +82,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
       />
     </noscript>
     <!-- End Meta Pixel Code -->
+
+    <!-- Reveal tanpa JS -->
+    <noscript>
+      <style>
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body class="bg-surface-page font-sans text-slate-900 antialiased">
     <slot />
+    <Reveal />
     <Analytics />
     <SpeedInsights />
   </body>

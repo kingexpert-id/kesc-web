@@ -1,0 +1,75 @@
+---
+// Reveal, sistem scroll-reveal bersama (dipakai semua halaman)
+---
+
+<style is:global>
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+      transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .reveal-tampil {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Fade saja, tanpa naik (teks panjang) */
+  .reveal-fade {
+    transform: none;
+  }
+  /* Pop kecil (dot/ikon) */
+  .reveal-pop {
+    transform: scale(0.9);
+  }
+  .reveal-pop.reveal-tampil {
+    transform: scale(1);
+  }
+  /* Kalau gerak dimatikan */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Reveal saat scroll
+  (function initReveal() {
+    function amati() {
+      var els = document.querySelectorAll('.reveal:not([data-reveal-observed])');
+      if (!els.length) return;
+      if (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !('IntersectionObserver' in window)
+      ) {
+        els.forEach(function (el) {
+          el.classList.add('reveal-tampil');
+          el.setAttribute('data-reveal-observed', '');
+        });
+        return;
+      }
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('reveal-tampil');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
+      );
+      els.forEach(function (el) {
+        el.setAttribute('data-reveal-observed', '');
+        io.observe(el);
+      });
+    }
+    amati();
+    document.addEventListener('astro:page-load', amati);
+  })();
+</script>
