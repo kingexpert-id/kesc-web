@@ -138,14 +138,21 @@ const partikel = [
       class="hero-keysi-reveal relative z-10 mx-auto h-[251px] w-full max-w-[637px] md:h-[464px] lg:mx-0 lg:min-w-0 lg:flex-[637_1_0%]"
       style="--reveal-delay: 0s"
     >
-      <img
-        src="/images/hero-keysi.png"
-        alt="Ilustrasi anak muda menuangkan gagasan ilmiah"
-        width="1274"
-        height="790"
-        fetchpriority="high"
-        class="absolute bottom-0 left-1/2 h-auto w-[327px] max-w-full -translate-x-1/2 md:left-0 md:w-[637px] md:translate-x-0"
-      />
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/images/hero-keysi-654.webp 654w, /images/hero-keysi.webp 1274w"
+          sizes="(max-width: 767px) 327px, 637px"
+        />
+        <img
+          src="/images/hero-keysi.png"
+          alt="Ilustrasi anak muda menuangkan gagasan ilmiah"
+          width="1274"
+          height="790"
+          fetchpriority="high"
+          class="absolute bottom-0 left-1/2 h-auto w-[327px] max-w-full -translate-x-1/2 md:left-0 md:w-[637px] md:translate-x-0"
+        />
+      </picture>
 
       <!-- Chip -->
       <ul
