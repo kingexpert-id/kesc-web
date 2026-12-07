@@ -34,14 +34,14 @@ const kartu = [
 
 <section id="program" class="bg-surface-page scroll-mt-24">
   <div class="mx-auto flex max-w-[1030px] flex-col gap-12 px-6 py-16 md:px-8 lg:pt-[100px] lg:pb-16">
-    <div class="flex flex-col items-center gap-4 text-center">
+    <div class="reveal reveal-fade flex flex-col items-center gap-4 text-center">
       <h2 class="font-heading text-h2 font-semibold text-slate-900">PROGRAM KAMI</h2>
       <p class="font-heading text-h3 font-semibold text-slate-600">
         Saatnya raih medali, tingkatkan prestasimu hingga membanggakan sekolah dan kampus hingga orang tuamu di bidang sains dan inovasi!
       </p>
     </div>
     <div class="mx-auto grid w-full max-w-[640px] gap-6 lg:max-w-none lg:grid-cols-2">
-      {kartu.map((k) => <ProgramCard {...k} />)}
+      {kartu.map((k, i) => <ProgramCard {...k} class="reveal" style={`--reveal-delay: ${(i * 0.08).toFixed(2)}s`} />)}
     </div>
   </div>
 </section>
