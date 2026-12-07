@@ -1,5 +1,5 @@
 ---
-// Hero - KESC 2027
+// Hero - KESC 2027 v1.3
 import Breadcrumb from './Breadcrumb.astro';
 import Button from './Button.astro';
 
@@ -8,10 +8,10 @@ const tautanPanduan = 'https://drive.google.com/drive/folders/1mniI0Fz2ibXmKlYtp
 
 // Chip
 const chips = [
-  { angka: '955', label: 'Pendaftar KESC 2025 & 2026', delay: '0s' },
-  { angka: 'Terkurasi', label: 'Puspresnas', delay: '-0.75s' },
-  { angka: 'Tidak Ada Biaya', label: 'Klaim Hadiah', delay: '-1.5s' },
-  { angka: 'Soal Kualitas', label: 'OSN', delay: '-2.25s' },
+  { teks: 'Telah Diikuti +900 Peserta KESC', delay: '0s' },
+  { teks: 'Terkurasi Puspresnas', delay: '-2.25s' },
+  { teks: 'Soal Kualitas OSN', delay: '-1.5s' },
+  { teks: 'Tidak Ada Biaya Klaim Hadiah', delay: '-0.75s' },
 ];
 
 // Partikel
@@ -133,7 +133,7 @@ const partikel = [
 
     <!-- Main Scene -->
     <div
-      class="hero-kesc-reveal relative z-10 mx-auto h-[251px] w-full max-w-[637px] md:h-[442px] lg:mx-0 lg:min-w-0 lg:flex-[637_1_0%]"
+      class="hero-kesc-reveal relative z-10 mx-auto h-[300px] w-full max-w-[637px] md:h-[442px] lg:mx-0 lg:min-w-0 lg:flex-[637_1_0%]"
       style="--reveal-delay: 0s"
     >
       <picture>
@@ -155,19 +155,16 @@ const partikel = [
       <!-- Chip -->
       <ul
         aria-label="Keunggulan KESC"
-        class="absolute top-0 left-0 flex w-full flex-wrap gap-x-5 gap-y-[7px] md:left-[70px] md:w-[538px] md:gap-x-8 md:gap-y-3"
+        class="absolute top-0 left-0 flex w-full flex-wrap gap-x-5 gap-y-[7px] md:left-px md:w-[606px] md:gap-x-8 md:gap-y-4 md:justify-center"
       >
         {
           chips.map((chip) => (
             <li
-              class="hero-kesc-chip flex items-center gap-1 rounded-full border border-white/20 bg-[rgb(30_43_101/0.6)] px-2.5 py-2 backdrop-blur-md md:gap-1.5 md:px-4 md:py-3"
+              class="hero-kesc-chip flex basis-[calc(50%-10px)] items-center justify-center rounded-full border border-white/20 bg-[rgb(30_43_101/0.6)] px-2.5 py-2 backdrop-blur-md md:basis-auto md:px-4 md:py-3"
               style={{ animationDelay: chip.delay }}
             >
-              <span class="font-heading text-xs leading-[18px] font-semibold text-[#FAFAFA] md:text-[18px] md:leading-[27px]">
-                {chip.angka}
-              </span>
-              <span class="font-sans text-[9px] leading-[14px] text-slate-300 md:text-sm md:leading-[19px]">
-                {chip.label}
+              <span class="min-w-0 text-center font-sans text-xs leading-[18px] font-bold text-[#FAFAFA] md:text-sm md:leading-[19px]">
+                {chip.teks}
               </span>
             </li>
           ))
@@ -359,12 +356,16 @@ const partikel = [
     animation: hero-kesc-chip-float 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   }
   @keyframes hero-kesc-chip-float {
-    0%,
-    100% {
+    0% {
       transform: translateY(0);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.5, 1);
     }
     50% {
       transform: translateY(-4px);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    100% {
+      transform: translateY(0);
     }
   }
 
