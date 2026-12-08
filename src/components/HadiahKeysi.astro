@@ -8,13 +8,11 @@ const ikonInfo = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xm
 
 const hadiah = ['Uang pembinaan', 'Plakat', 'Sertifikat resmi'];
 
-// Fitur KEYSI (Figma 1738:5352)
+// Fitur KEYSI
 const fiturKeysi = [
-  'Juara Utama (1, 2 dan 3) akan mendapatkan Uang Tunai, Plakat, Sertifikat Fisik dan/atau E-sertifikat.',
-  {
-    teks: 'Juara kategori yang masing-masing mendapatkan Plakat dan E-sertifikat :',
-    sub: ['Best Innovation', 'Most Applicable Idea', 'Best Scientific Paper', 'Most Creative Video'],
-  },
+  'Hadiah Uang tunai, plakat & sertifikat bagi juara 1, 2 & 3',
+  'Plakat & e-sertifikat untuk juara kategori',
+  'E-sertifikat bagi seluruh peserta KEYSI 2027',
 ];
 const kategoriSpesial = [
   { judul: 'Best Innovation', deskripsi: 'Untuk gagasan paling inovatif, orisinal, dan topik belum banyak diangkat sebelumnya.', img: '/images/hadiah-best-innovation.png', alt: 'Ilustrasi Best Innovation' },
@@ -73,7 +71,7 @@ const kategoriSpesial = [
         </div>
         <h3 class="text-h3 font-semibold text-slate-900">Juara Utama (1,2, dan 3)</h3>
         <p class="text-body text-slate-600">
-          Raih uang tunai, plakat, sertifikat fisik, dan e-sertifikat." Label: Uang tunai / Plakat / Sertifikat fisik & e-sertifikat.
+          Raih uang tunai, plakat, sertifikat fisik, dan e-sertifikat.
         </p>
         <div class="flex w-full flex-wrap gap-2">
           {hadiah.map((h) => (
