@@ -4,7 +4,7 @@ import Breadcrumb from './Breadcrumb.astro';
 
 // Sisa hari Early Bird
 const akhirEB = new Date('2026-12-15T23:59:59+07:00').getTime();
-const sisaHari = Math.max(0, Math.ceil((akhirEB - Date.now()) / 86400000));
+const sisaHari = Math.max(0, Math.floor((akhirEB - Date.now()) / 86400000));
 const teksSisa = sisaHari > 0 ? `Berakhir ${sisaHari} hari lagi` : 'Berakhir 15 Desember 2026';
 
 // Partikel
@@ -175,7 +175,7 @@ const partikel = [
     const el = document.querySelector('.hero-jadwal-sisa-hari');
     if (!el) return;
     const akhir = new Date('2026-12-15T23:59:59+07:00').getTime();
-    const sisa = Math.ceil((akhir - Date.now()) / 86400000);
+    const sisa = Math.floor((akhir - Date.now()) / 86400000);
     el.textContent = sisa > 0 ? `Berakhir ${sisa} hari lagi` : 'Berakhir 15 Desember 2026';
   })();
 

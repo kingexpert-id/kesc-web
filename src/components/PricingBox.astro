@@ -35,7 +35,7 @@ const regularBerakhirLabel = isKeysi ? 'Berakhir 18 Januari 2027' : 'Berakhir 12
 
 // Fitur KESC (Figma); KEYSI memakai prop fitur dari parent
 const fiturKesc = [
-  'Raih Uang tunai untuk Juara 1, 2, dan 3 di tingkat Nasional Round',
+  'Hadiah Uang tunai untuk Juara 1, 2, dan 3 di tingkat Nasional Round',
   'Medali dan sertifikat fisik (untuk juara 1, 2, dan 3 di tingkat Nasional Round)',
   'E-sertifikat partisipasi bagi seluruh peserta KESC 2027.',
   'Pemenang dibantu proses kurasi prestasi di Puspresnas Kemendikdasmen',
@@ -74,10 +74,6 @@ const daftarFitur = fitur ?? fiturKesc;
           <div class="flex items-center justify-center gap-1 rounded-xl border border-brand-100 bg-brand-50 px-6 py-1">
             <span class="font-heading text-2xl leading-[31px] font-semibold text-brand-500" data-hari>0</span>
             <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-slate-600">Hari</span>
-          </div>
-          <div class="flex items-center justify-center gap-1 rounded-xl border border-brand-100 bg-brand-50 px-6 py-1">
-            <span class="font-heading text-2xl leading-[31px] font-semibold text-brand-500" data-jam>0</span>
-            <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-slate-600">Jam</span>
           </div>
         </div>
       </div>
@@ -153,10 +149,6 @@ const daftarFitur = fitur ?? fiturKesc;
           <div class="flex items-center justify-center gap-1 rounded-xl border border-white/30 bg-white/16 px-6 py-1">
             <span class="font-heading text-2xl leading-[31px] font-semibold" data-hari>0</span>
             <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-white/70">Hari</span>
-          </div>
-          <div class="flex items-center justify-center gap-1 rounded-xl border border-white/30 bg-white/16 px-6 py-1">
-            <span class="font-heading text-2xl leading-[31px] font-semibold" data-jam>0</span>
-            <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-white/70">Jam</span>
           </div>
         </div>
       </div>
@@ -303,15 +295,13 @@ const daftarFitur = fitur ?? fiturKesc;
     }
     function sisa(target, kini) {
       var ms = Math.max(0, target - kini);
-      return { hari: Math.floor(ms / 86400000), jam: Math.floor((ms % 86400000) / 3600000) };
+      return { hari: Math.ceil(ms / 86400000) };
     }
     function isi(cd, target, kini) {
       if (!cd) return;
       var s = sisa(target, kini);
       var h = cd.querySelector('[data-hari]');
-      var j = cd.querySelector('[data-jam]');
       if (h) h.textContent = s.hari;
-      if (j) j.textContent = s.jam;
     }
     function terapkan(root) {
       var b = batas[root.dataset.program] || batas.KESC;
