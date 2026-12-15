@@ -90,8 +90,8 @@ const daftarFitur = fitur ?? fiturKesc;
       <ul class="flex w-full flex-col gap-2">
         {daftarFitur.map((f) => (
           <li class="flex items-start gap-2">
-            <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <circle cx="10" cy="10" r="10" fill="#94A3B8" />
+            <svg class="pricing-ceklis size-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" />
               <path d="M5 10.25L8.5 13.75L15 6.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             {typeof f === 'string' ? (
@@ -168,8 +168,8 @@ const daftarFitur = fitur ?? fiturKesc;
       <ul class="flex w-full flex-col gap-2">
         {daftarFitur.map((f) => (
           <li class="flex items-start gap-2">
-            <svg class="size-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <circle cx="10" cy="10" r="10" fill="#16A34A" />
+            <svg class="pricing-ceklis size-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="10" cy="10" r="10" />
               <path d="M5 10.25L8.5 13.75L15 6.25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             {typeof f === 'string' ? (
@@ -273,6 +273,15 @@ const daftarFitur = fitur ?? fiturKesc;
   .phase-regular .pricing-regular-card .pricing-chip {
     background-color: #f1f5f9;
     color: #334155;
+  }
+
+  /* Warna ceklis per fase */
+  .pricing-ceklis circle {
+    fill: #94a3b8;
+  }
+  .phase-eb .pricing-eb-card .pricing-ceklis circle,
+  .phase-regular .pricing-regular-card .pricing-ceklis circle {
+    fill: #16a34a;
   }
 </style>
 
