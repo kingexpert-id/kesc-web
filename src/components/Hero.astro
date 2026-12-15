@@ -5,10 +5,36 @@ import Button from './Button.astro';
 const tautanDaftar = 'https://forms.fillout.com/t/9w7zjLbFLAus';
 const tautanProgram = '#program';
 
-// Sisa hari Early Bird
+// Fase pendaftaran
+const mulaiRegular = new Date('2026-12-16T00:00:00+07:00').getTime();
 const akhirEB = new Date('2026-12-15T23:59:59+07:00').getTime();
-const sisaHari = Math.max(0, Math.ceil((akhirEB - Date.now()) / 86400000));
-const teksSisa = sisaHari > 0 ? `Berakhir ${sisaHari} hari lagi` : 'Berakhir 15 Desember 2026';
+const akhirKesc = new Date('2027-01-12T23:59:59+07:00').getTime();
+const akhirKeysi = new Date('2027-01-18T23:59:59+07:00').getTime();
+const akhirKarya = new Date('2027-01-20T23:59:59+07:00').getTime();
+const sekarang = Date.now();
+const faseAwal =
+  sekarang < mulaiRegular
+    ? 'early'
+    : sekarang <= akhirKesc
+      ? 'regular'
+      : sekarang <= akhirKeysi
+        ? 'keysi'
+        : 'tutup';
+const teksPill = (akhir: number) => {
+  const sisa = Math.floor((akhir - sekarang) / 86400000);
+  return sisa === 0 ? 'Berakhir hari ini' : `Berakhir ${sisa} hari lagi`;
+};
+const teksSisaAwal =
+  faseAwal === 'early'
+    ? teksPill(akhirEB)
+    : faseAwal === 'regular'
+      ? teksPill(akhirKesc)
+      : faseAwal === 'keysi'
+        ? teksPill(akhirKeysi)
+        : 'Pendaftaran ditutup';
+const namaFaseAwal = faseAwal === 'early' ? 'Fase Early Bird' : 'Fase Regular';
+const periodeAwal =
+  faseAwal === 'early' ? '6 Nov – 15 Des 2026' : '16 Des 2026 - 18 Jan 2027';
 
 // Chip
 const chips = [
@@ -139,11 +165,11 @@ const partikel = [
         </a>
       </div>
 
-      <!-- Box reminder Early Bird -->
+      <!-- Box pengingat pendaftaran -->
       <a
-        href={tautanDaftar}
-        target="_blank"
-        rel="noopener"
+        href={faseAwal === 'tutup' ? '/jadwal' : tautanDaftar}
+        target={faseAwal === 'tutup' ? undefined : '_blank'}
+        rel={faseAwal === 'tutup' ? undefined : 'noopener'}
         class="hero-reveal hero-reminder relative flex w-full max-w-[480px] flex-col gap-3 rounded-2xl border-2 border-yellow-500 bg-[#FFFBEB] p-4 shadow-[0_10px_24px_rgba(15,23,42,0.16)] transition duration-150 ease-standard hover:scale-[1.02] hover:shadow-[0_16px_32px_rgba(15,23,42,0.2)] motion-reduce:transition-none motion-reduce:hover:transform-none"
         style="--reveal-delay: 0.32s"
       >
@@ -166,11 +192,11 @@ const partikel = [
             Pengumuman
           </span>
           <span class="ml-auto flex items-center gap-1.5 rounded-full bg-yellow-500 px-2.5 py-1 font-heading text-[11px] leading-[16px] font-bold whitespace-nowrap text-slate-900">
-            <span class="relative size-2 shrink-0">
+            <span class="hero-pill-dot relative size-2 shrink-0" hidden={faseAwal === 'tutup'}>
               <span class="absolute inset-0 animate-ping rounded-full bg-slate-900 opacity-75 motion-reduce:animate-none"></span>
               <span class="absolute inset-0 rounded-full bg-slate-900"></span>
             </span>
-            <span class="hero-sisa-hari">{teksSisa}</span>
+            <span class="hero-sisa-hari">{teksSisaAwal}</span>
           </span>
         </span>
 
@@ -196,14 +222,37 @@ const partikel = [
           </span>
 
           <span class="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span class="font-heading text-lg leading-6 font-bold text-slate-900">
-              Fase Early Bird
+            <span class="hero-fase font-heading text-lg leading-6 font-bold text-slate-900">
+              {namaFaseAwal}
             </span>
-            <span class="font-sans text-sm leading-[21px] text-slate-600 md:whitespace-nowrap">
-              Daftar sekarang sebelum <span class="font-semibold text-slate-900">Fase Regular</span>, kamu hemat 5%
+            <span
+              class:list={[
+                'hero-deskripsi font-sans text-sm leading-[21px] text-slate-600',
+                faseAwal === 'early' && 'md:whitespace-nowrap',
+              ]}
+            >
+              {
+                faseAwal === 'early' ? (
+                  <>
+                    Daftar sekarang sebelum{' '}
+                    <span class="font-semibold text-slate-900">Fase Regular</span>, kamu hemat
+                    5%
+                  </>
+                ) : faseAwal === 'regular' ? (
+                  'Daftar KESC sebelum 12 Januari dan KEYSI sebelum 18 Januari 2027. Pengumpulan karya KEYSI: 19-20 Januari 2027.'
+                ) : faseAwal === 'keysi' ? (
+                  'Pendaftaran KESC sudah ditutup. Daftar KEYSI sebelum 18 Januari 2027. Pengumpulan karya KEYSI: 19-20 Januari 2027.'
+                ) : sekarang <= akhirKarya ? (
+                  'Pendaftaran KESC dan KEYSI 2027 sudah ditutup. Pengumpulan karya KEYSI: 19-20 Januari 2027.'
+                ) : (
+                  'Pendaftaran KESC dan KEYSI 2027 sudah ditutup.'
+                )
+              }
             </span>
-            <span class="font-sans text-xs leading-[18px] tracking-[0.3px] text-slate-500">
-              6 Nov – 15 Des 2026
+            <span
+              class="hero-periode font-sans text-xs leading-[18px] tracking-[0.3px] text-slate-500"
+            >
+              {periodeAwal}
             </span>
           </span>
         </span>
@@ -268,13 +317,84 @@ const partikel = [
 </section>
 
 <script>
-  // Sisa hari Early Bird
-  (function initHeroSisaHari() {
-    const el = document.querySelector('.hero-sisa-hari');
-    if (!el) return;
-    const akhir = new Date('2026-12-15T23:59:59+07:00').getTime();
-    const sisa = Math.ceil((akhir - Date.now()) / 86400000);
-    el.textContent = sisa > 0 ? `Berakhir ${sisa} hari lagi` : 'Berakhir 15 Desember 2026';
+  // Fase pendaftaran
+  (function initHeroFase() {
+    const box = document.querySelector<HTMLAnchorElement>('.hero-reminder');
+    if (!box || box.dataset.faseInit) return;
+    box.dataset.faseInit = '1';
+    const boxEl = box;
+
+    const mulaiRegular = new Date('2026-12-16T00:00:00+07:00').getTime();
+    const akhirEB = new Date('2026-12-15T23:59:59+07:00').getTime();
+    const akhirKesc = new Date('2027-01-12T23:59:59+07:00').getTime();
+    const akhirKeysi = new Date('2027-01-18T23:59:59+07:00').getTime();
+    const akhirKarya = new Date('2027-01-20T23:59:59+07:00').getTime();
+    const sisaEl = box.querySelector<HTMLElement>('.hero-sisa-hari');
+    const dotEl = box.querySelector<HTMLElement>('.hero-pill-dot');
+    const faseEl = box.querySelector<HTMLElement>('.hero-fase');
+    const deskripsiEl = box.querySelector<HTMLElement>('.hero-deskripsi');
+    const periodeEl = box.querySelector<HTMLElement>('.hero-periode');
+
+    const teksPill = (sekarang: number, akhir: number) => {
+      const sisa = Math.floor((akhir - sekarang) / 86400000);
+      return sisa === 0 ? 'Berakhir hari ini' : `Berakhir ${sisa} hari lagi`;
+    };
+
+    function perbarui() {
+      const sekarang = Date.now();
+      const fase =
+        sekarang < mulaiRegular
+          ? 'early'
+          : sekarang <= akhirKesc
+            ? 'regular'
+            : sekarang <= akhirKeysi
+              ? 'keysi'
+              : 'tutup';
+
+      if (sisaEl) {
+        sisaEl.textContent =
+          fase === 'early'
+            ? teksPill(sekarang, akhirEB)
+            : fase === 'regular'
+              ? teksPill(sekarang, akhirKesc)
+              : fase === 'keysi'
+                ? teksPill(sekarang, akhirKeysi)
+                : 'Pendaftaran ditutup';
+      }
+      if (dotEl) dotEl.hidden = fase === 'tutup';
+      if (faseEl) faseEl.textContent = fase === 'early' ? 'Fase Early Bird' : 'Fase Regular';
+      if (deskripsiEl) {
+        deskripsiEl.classList.toggle('md:whitespace-nowrap', fase === 'early');
+        deskripsiEl.textContent =
+          fase === 'early'
+            ? 'Daftar sekarang sebelum Fase Regular, kamu hemat 5%'
+            : fase === 'regular'
+              ? 'Daftar KESC sebelum 12 Januari dan KEYSI sebelum 18 Januari 2027. Pengumpulan karya KEYSI: 19-20 Januari 2027.'
+              : fase === 'keysi'
+                ? 'Pendaftaran KESC sudah ditutup. Daftar KEYSI sebelum 18 Januari 2027. Pengumpulan karya KEYSI: 19-20 Januari 2027.'
+                : sekarang <= akhirKarya
+                  ? 'Pendaftaran KESC dan KEYSI 2027 sudah ditutup. Pengumpulan karya KEYSI: 19-20 Januari 2027.'
+                  : 'Pendaftaran KESC dan KEYSI 2027 sudah ditutup.';
+      }
+      if (periodeEl) {
+        periodeEl.textContent =
+          fase === 'early' ? '6 Nov – 15 Des 2026' : '16 Des 2026 - 18 Jan 2027';
+      }
+
+      if (fase === 'tutup') {
+        boxEl.href = '/jadwal';
+        boxEl.removeAttribute('target');
+        boxEl.removeAttribute('rel');
+      } else {
+        boxEl.href = 'https://forms.fillout.com/t/9w7zjLbFLAus';
+        boxEl.target = '_blank';
+        boxEl.rel = 'noopener';
+      }
+    }
+
+    perbarui();
+    window.setInterval(perbarui, 60000);
+    document.addEventListener('astro:page-load', perbarui);
   })();
 
   // Partikel jalan bebas
@@ -480,6 +600,11 @@ const partikel = [
   .hero-particle {
     opacity: 0.4;
     will-change: transform, opacity;
+  }
+
+  /* Fase tersembunyi */
+  .hero-reminder [hidden] {
+    display: none !important;
   }
 
   /* Fokus CTA */
