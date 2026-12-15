@@ -2,10 +2,38 @@
 // Hero - Jadwal 2027
 import Breadcrumb from './Breadcrumb.astro';
 
-// Sisa hari Early Bird
+// Fase pendaftaran
+const mulaiRegular = new Date('2026-12-16T00:00:00+07:00').getTime();
 const akhirEB = new Date('2026-12-15T23:59:59+07:00').getTime();
-const sisaHari = Math.max(0, Math.ceil((akhirEB - Date.now()) / 86400000));
-const teksSisa = sisaHari > 0 ? `Berakhir ${sisaHari} hari lagi` : 'Berakhir 15 Desember 2026';
+const akhirKesc = new Date('2027-01-12T23:59:59+07:00').getTime();
+const akhirKeysi = new Date('2027-01-18T23:59:59+07:00').getTime();
+const akhirKarya = new Date('2027-01-20T23:59:59+07:00').getTime();
+const sekarang = Date.now();
+const faseAwal =
+  sekarang < mulaiRegular
+    ? 'early'
+    : sekarang <= akhirKesc
+      ? 'regular'
+      : sekarang <= akhirKeysi
+        ? 'keysi'
+        : 'tutup';
+const teksPill = (akhir: number, labelTutup: string) => {
+  if (sekarang > akhir) return labelTutup;
+  const sisa = Math.floor((akhir - sekarang) / 86400000);
+  return sisa === 0 ? 'Berakhir hari ini' : `Berakhir ${sisa} hari lagi`;
+};
+const namaFaseAwal = faseAwal === 'early' ? 'Fase Early Bird' : 'Fase Regular';
+const statusAwal = faseAwal === 'tutup' ? 'Ditutup' : 'Dibuka';
+const deskripsiAwal =
+  faseAwal === 'early'
+    ? 'Daftar sekarang dan hemat 5%.'
+    : faseAwal === 'regular'
+      ? 'Fase Early Bird sudah berakhir, tapi kesempatanmu masih terbuka. Daftar sebelum pendaftaran ditutup.'
+      : faseAwal === 'keysi'
+        ? 'Pendaftaran KESC sudah ditutup. Pendaftaran KEYSI masih terbuka sampai 18 Januari 2027.'
+        : sekarang <= akhirKarya
+          ? 'Pendaftaran KESC dan KEYSI 2027 sudah ditutup. Pengumpulan karya KEYSI berlangsung 19-20 Januari 2027.'
+          : 'Pendaftaran KESC dan KEYSI 2027 sudah ditutup.';
 
 // Partikel
 const partikel = [
@@ -54,7 +82,7 @@ const partikel = [
   </div>
 
   <div
-    class="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center gap-4 px-6 pt-[102px] pb-[72px] md:px-14 lg:min-h-[451px] lg:flex-row lg:items-center lg:gap-[30px] lg:px-0 lg:pt-[100px] lg:pb-[100px]"
+    class="relative z-10 mx-auto flex w-full max-w-[1240px] flex-col items-center gap-4 px-6 pt-[102px] pb-[72px] md:px-14 lg:min-h-[560px] lg:flex-row lg:items-center lg:gap-[30px] lg:px-0 lg:pt-[100px] lg:pb-[100px]"
   >
     <!-- Konten kiri -->
     <div class="relative z-10 flex w-full flex-col items-start gap-4 lg:w-[605px] lg:shrink-0">
@@ -105,39 +133,105 @@ const partikel = [
             <path d="M17 15.5V17.2L18 17.825"></path>
           </svg>
         </span>
-        <span class="font-heading text-sm leading-4 font-semibold whitespace-nowrap text-slate-900">
-          Fase Early Bird
+        <span
+          class="hero-jadwal-fase font-heading text-sm leading-4 font-semibold whitespace-nowrap text-slate-900"
+        >
+          {namaFaseAwal}
         </span>
         <span class="min-w-px flex-1" aria-hidden="true"></span>
-        <span class="font-heading text-sm leading-4 font-semibold whitespace-nowrap text-[#16A34A]">
-          Dibuka
+        <span
+          class:list={[
+            'hero-jadwal-status font-heading text-sm leading-4 font-semibold whitespace-nowrap',
+            faseAwal === 'tutup' ? 'text-slate-500' : 'text-[#15803D]',
+          ]}
+        >
+          {statusAwal}
         </span>
       </div>
 
       <p class="font-heading text-xl font-semibold text-slate-900">
-        Pendaftaran KESC &amp; KEYSI 2027
+        Pendaftaran KESC dan KEYSI 2027
       </p>
 
-      <p class="font-sans text-body-sm text-slate-500">Daftar sekarang dan hemat 5%.</p>
+      <p class="hero-jadwal-deskripsi font-sans text-body-sm text-slate-500">
+        {deskripsiAwal}
+      </p>
 
-      <div class="flex w-full flex-wrap items-center gap-3">
+      <div
+        class="hero-jadwal-early flex w-full flex-wrap items-center gap-3"
+        hidden={faseAwal !== 'early'}
+      >
         <span
           class="flex items-center justify-center rounded-full bg-yellow-500 px-3 py-1.5 font-heading text-sm leading-[21px] font-semibold whitespace-nowrap text-slate-900"
         >
-          <span class="hero-jadwal-sisa-hari">{teksSisa}</span>
+          <span class="hero-jadwal-sisa-hari">
+            {teksPill(akhirEB, 'Berakhir 15 Desember 2026')}
+          </span>
         </span>
         <span class="font-sans text-sm leading-[21px] tracking-[0.3px] text-slate-500">
           6 Nov – 15 Des 2026
         </span>
       </div>
 
+      <div class="hero-jadwal-regular flex flex-col gap-3" hidden={faseAwal === 'early'}>
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-heading text-sm leading-[21px] font-semibold text-slate-900">
+              KESC 2027
+            </p>
+            <p class="font-sans text-xs leading-[18px] tracking-[0.3px] text-slate-500">
+              16 Des 2026 - 12 Jan 2027
+            </p>
+          </div>
+          <span
+            class:list={[
+              'hero-jadwal-pill-kesc shrink-0 rounded-full px-2.5 py-1 font-heading text-xs leading-[18px] font-semibold whitespace-nowrap',
+              faseAwal === 'keysi' || faseAwal === 'tutup'
+                ? 'bg-slate-200 text-slate-600'
+                : 'bg-yellow-500 text-slate-900',
+            ]}
+          >
+            {teksPill(akhirKesc, 'Ditutup 12 Jan')}
+          </span>
+        </div>
+
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <p class="font-heading text-sm leading-[21px] font-semibold text-slate-900">
+              KEYSI 2027
+            </p>
+            <p class="font-sans text-xs leading-[18px] tracking-[0.3px] text-slate-500">
+              16 Des 2026 - 18 Jan 2027 - Pengumpulan karya 19-20 Jan 2027
+            </p>
+          </div>
+          <span
+            class:list={[
+              'hero-jadwal-pill-keysi shrink-0 rounded-full px-2.5 py-1 font-heading text-xs leading-[18px] font-semibold whitespace-nowrap',
+              faseAwal === 'tutup'
+                ? 'bg-slate-200 text-slate-600'
+                : 'bg-yellow-500 text-slate-900',
+            ]}
+          >
+            {teksPill(akhirKeysi, 'Ditutup 18 Jan')}
+          </span>
+        </div>
+      </div>
+
       <a
-        href="https://forms.fillout.com/t/9w7zjLbFLAus"
-        target="_blank"
-        rel="noopener"
-        class="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-500 px-6 font-heading text-base font-semibold text-white transition-colors duration-150 ease-standard hover:bg-brand-600 active:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white"
+        href={faseAwal === 'tutup' ? undefined : 'https://forms.fillout.com/t/9w7zjLbFLAus'}
+        target={faseAwal === 'tutup' ? undefined : '_blank'}
+        rel={faseAwal === 'tutup' ? undefined : 'noopener'}
+        aria-disabled={faseAwal === 'tutup' ? 'true' : undefined}
+        class:list={[
+          'hero-jadwal-aksi flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-6 font-heading text-base font-semibold transition-colors duration-150 ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+          faseAwal === 'tutup'
+            ? 'cursor-not-allowed bg-slate-200 text-slate-600'
+            : 'cursor-pointer bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700',
+        ]}
       >
-        Daftar Sekarang
+        <span class="hero-jadwal-aksi-teks">
+          {faseAwal === 'tutup' ? 'Pendaftaran Ditutup' : 'Daftar Sekarang'}
+        </span>
         <svg
           class="h-4 w-4"
           viewBox="0 0 24 24"
@@ -170,13 +264,105 @@ const partikel = [
 </section>
 
 <script>
-  // Sisa hari Early Bird
-  (function initHeroJadwalSisaHari() {
-    const el = document.querySelector('.hero-jadwal-sisa-hari');
-    if (!el) return;
-    const akhir = new Date('2026-12-15T23:59:59+07:00').getTime();
-    const sisa = Math.ceil((akhir - Date.now()) / 86400000);
-    el.textContent = sisa > 0 ? `Berakhir ${sisa} hari lagi` : 'Berakhir 15 Desember 2026';
+  // Fase pendaftaran
+  (function initHeroJadwalFase() {
+    const kartu = document.querySelector<HTMLElement>('.hero-jadwal-card');
+    if (!kartu || kartu.dataset.faseInit) return;
+    kartu.dataset.faseInit = '1';
+
+    const mulaiRegular = new Date('2026-12-16T00:00:00+07:00').getTime();
+    const akhirEB = new Date('2026-12-15T23:59:59+07:00').getTime();
+    const akhirKesc = new Date('2027-01-12T23:59:59+07:00').getTime();
+    const akhirKeysi = new Date('2027-01-18T23:59:59+07:00').getTime();
+    const akhirKarya = new Date('2027-01-20T23:59:59+07:00').getTime();
+    const faseEl = kartu.querySelector<HTMLElement>('.hero-jadwal-fase');
+    const statusEl = kartu.querySelector<HTMLElement>('.hero-jadwal-status');
+    const deskripsiEl = kartu.querySelector<HTMLElement>('.hero-jadwal-deskripsi');
+    const earlyEl = kartu.querySelector<HTMLElement>('.hero-jadwal-early');
+    const regularEl = kartu.querySelector<HTMLElement>('.hero-jadwal-regular');
+    const sisaEl = kartu.querySelector<HTMLElement>('.hero-jadwal-sisa-hari');
+    const pillKesc = kartu.querySelector<HTMLElement>('.hero-jadwal-pill-kesc');
+    const pillKeysi = kartu.querySelector<HTMLElement>('.hero-jadwal-pill-keysi');
+    const aksiEl = kartu.querySelector<HTMLAnchorElement>('.hero-jadwal-aksi');
+    const aksiTeks = kartu.querySelector<HTMLElement>('.hero-jadwal-aksi-teks');
+
+    const teksPill = (sekarang: number, akhir: number, labelTutup: string) => {
+      if (sekarang > akhir) return labelTutup;
+      const sisa = Math.floor((akhir - sekarang) / 86400000);
+      return sisa === 0 ? 'Berakhir hari ini' : `Berakhir ${sisa} hari lagi`;
+    };
+    const gayaPill = (el: HTMLElement | null, tutup: boolean) => {
+      el?.classList.toggle('bg-yellow-500', !tutup);
+      el?.classList.toggle('text-slate-900', !tutup);
+      el?.classList.toggle('bg-slate-200', tutup);
+      el?.classList.toggle('text-slate-600', tutup);
+    };
+
+    function perbarui() {
+      const sekarang = Date.now();
+      const fase =
+        sekarang < mulaiRegular
+          ? 'early'
+          : sekarang <= akhirKesc
+            ? 'regular'
+            : sekarang <= akhirKeysi
+              ? 'keysi'
+              : 'tutup';
+
+      if (faseEl) faseEl.textContent = fase === 'early' ? 'Fase Early Bird' : 'Fase Regular';
+      if (statusEl) {
+        statusEl.textContent = fase === 'tutup' ? 'Ditutup' : 'Dibuka';
+        statusEl.classList.toggle('text-[#15803D]', fase !== 'tutup');
+        statusEl.classList.toggle('text-slate-500', fase === 'tutup');
+      }
+      if (deskripsiEl) {
+        deskripsiEl.textContent =
+          fase === 'early'
+            ? 'Daftar sekarang dan hemat 5%.'
+            : fase === 'regular'
+              ? 'Fase Early Bird sudah berakhir, tapi kesempatanmu masih terbuka. Daftar sebelum pendaftaran ditutup.'
+              : fase === 'keysi'
+                ? 'Pendaftaran KESC sudah ditutup. Pendaftaran KEYSI masih terbuka sampai 18 Januari 2027.'
+                : sekarang <= akhirKarya
+                  ? 'Pendaftaran KESC dan KEYSI 2027 sudah ditutup. Pengumpulan karya KEYSI berlangsung 19-20 Januari 2027.'
+                  : 'Pendaftaran KESC dan KEYSI 2027 sudah ditutup.';
+      }
+      if (earlyEl) earlyEl.hidden = fase !== 'early';
+      if (regularEl) regularEl.hidden = fase === 'early';
+      if (sisaEl) sisaEl.textContent = teksPill(sekarang, akhirEB, 'Berakhir 15 Desember 2026');
+      if (pillKesc) pillKesc.textContent = teksPill(sekarang, akhirKesc, 'Ditutup 12 Jan');
+      if (pillKeysi) pillKeysi.textContent = teksPill(sekarang, akhirKeysi, 'Ditutup 18 Jan');
+      gayaPill(pillKesc, fase === 'keysi' || fase === 'tutup');
+      gayaPill(pillKeysi, fase === 'tutup');
+
+      if (aksiEl && aksiTeks) {
+        const tutup = fase === 'tutup';
+        aksiTeks.textContent = tutup ? 'Pendaftaran Ditutup' : 'Daftar Sekarang';
+        if (tutup) {
+          aksiEl.removeAttribute('href');
+          aksiEl.removeAttribute('target');
+          aksiEl.removeAttribute('rel');
+          aksiEl.setAttribute('aria-disabled', 'true');
+        } else {
+          aksiEl.href = 'https://forms.fillout.com/t/9w7zjLbFLAus';
+          aksiEl.target = '_blank';
+          aksiEl.rel = 'noopener';
+          aksiEl.removeAttribute('aria-disabled');
+        }
+        aksiEl.classList.toggle('cursor-pointer', !tutup);
+        aksiEl.classList.toggle('bg-brand-500', !tutup);
+        aksiEl.classList.toggle('text-white', !tutup);
+        aksiEl.classList.toggle('hover:bg-brand-600', !tutup);
+        aksiEl.classList.toggle('active:bg-brand-700', !tutup);
+        aksiEl.classList.toggle('cursor-not-allowed', tutup);
+        aksiEl.classList.toggle('bg-slate-200', tutup);
+        aksiEl.classList.toggle('text-slate-600', tutup);
+      }
+    }
+
+    perbarui();
+    window.setInterval(perbarui, 60000);
+    document.addEventListener('astro:page-load', perbarui);
   })();
 
   // Partikel jalan bebas
@@ -319,6 +505,11 @@ const partikel = [
       opacity: 1;
       transform: translateY(0);
     }
+  }
+
+  /* Fase tersembunyi */
+  .hero-jadwal-card [hidden] {
+    display: none !important;
   }
 
   /* Partikel */
